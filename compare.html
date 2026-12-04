@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare Vehicles | Chikara LLC</title>
+<meta name="description" content="Compare Vehicles – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="stock">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><a href="stock.html">Stock</a><span data-icon="chevronRight"></span><span>Compare</span></div><h1>Compare Vehicles</h1></div></section><section class="sec"><div class="wrap" style="overflow-x:auto"><div id="cmp"></div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+ let ids=store.get('cmp');let L=ids.map(vById).filter(Boolean);const demo=!L.length;if(demo)L=STOCK.filter(v=>v.group==='buses').slice(0,3);
+ const rows=[['Photo',v=>`<img src="${v.img}" alt="" style="width:180px;aspect-ratio:4/3;object-fit:cover">`],['Vehicle',v=>`<a class="red" href="vehicle.html?id=${v.id}"><b>${v.title}</b></a>`],['FOB Price',v=>`<b>${usd(v.price)}</b>`],['Stock No.',v=>v.id],['Year',v=>v.year],['Mileage',v=>v.km+' KM'],['Engine',v=>v.cc+' CC'],['Transmission',v=>v.trans],['Fuel',v=>v.fuel],['Drive',v=>v.drive],['Steering',v=>v.steering],['',v=>`<a class="btn btn-red" href="vehicle.html?id=${v.id}#quote">Get Free Quote</a>`]];
+ $('#cmp').innerHTML=(demo?'<p class="note" style="margin-bottom:14px">Sample comparison. Use the compare icon on any vehicle photo to add up to 4 vehicles.</p>':'')+`<table class="tbl">${rows.map(([l,f])=>`<tr><th style="width:160px">${l}</th>${L.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`).join('')}</table>`;
+}</script>
+</body>
+</html>

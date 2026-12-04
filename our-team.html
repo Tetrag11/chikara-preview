@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Team | Chikara LLC</title>
+<meta name="description" content="Our Team – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><a href="about.html">About Us</a><span data-icon="chevronRight"></span><span>Our Team</span></div><h1>Our Team</h1></div></section><nav class="subnav"><div class="wrap"><a href="about.html" class="">Company Profile</a><a href="bank.html" class="">Bank Details</a><a href="why-choose-us.html" class="">Why Choose Us</a><a href="photo-gallery.html" class="">Photo Gallery</a><a href="our-team.html" class="on">Our Team</a><a href="testimonials.html" class="">Testimonial</a><a href="contact.html" class="">Contact Us</a></div></nav>
+<section class="sec"><div class="wrap three" id="team"></div></section><section class="sec-sm" style="background:var(--red)"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#fff">
+<div><h2 style="color:#fff;font-size:24px">Looking for a specific vehicle?</h2><p style="margin:4px 0 0;color:#ffe1df">Tell us what you need and our team will find it in stock or at auction.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-lg" style="background:#fff;color:var(--red)" href="inquiry.html">Send a Car Inquiry</a><a class="btn btn-lg btn-green" data-wa href="#"><span data-icon="whatsapp"></span>WhatsApp Us</a></div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});
+function initPage(){
+ $('#team').innerHTML=TEAM.map(([n,r,p,img])=>`<div class="card team"><img src="${SITE}/images/ourTeam/${img}" alt="${n}"><h3>${n}</h3><div class="role">${r}</div>
+  <div class="c"><a class="btn btn-green" href="https://wa.me/${p.replace(/[^\d]/g,'')}" target="_blank" rel="noopener">${icon('whatsapp')}${p}</a><a class="btn btn-ghost" href="contact.html">${icon('mail')}Send Email</a></div></div>`).join('');
+}</script>
+</body>
+</html>

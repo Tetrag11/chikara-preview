@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Register | Chikara LLC</title>
+<meta name="description" content="Register – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="">
+<div id="site-header"></div>
+<main>
+<div class="wrap"><div class="auth"><h1>Register Free</h1><p style="color:#555">Save vehicles, track inquiries and get access to 100,000+ auction vehicles.</p>
+<form class="form" data-demo="Account created (demo)"><div class="field"><label>Full name</label><input required></div><div class="field"><label>Email</label><input type="email" required></div>
+<div class="row"><div class="field"><label>Country</label><select data-countries required></select></div><div class="field"><label>Phone / WhatsApp</label><input required></div></div>
+<div class="field"><label>Password</label><input type="password" required minlength="8"><div class="help">At least 8 characters</div></div>
+<label class="check"><input type="checkbox" required> I agree to the <a class="red" href="privacy.html#terms">terms</a> and <a class="red" href="privacy.html">privacy policy</a>.</label>
+<label class="check"><input type="checkbox"> Email me new stock and offers</label>
+<button class="btn btn-red btn-lg btn-block">Create Account</button></form><div class="alt">Already registered? <a href="login.html">Login</a></div></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>$$('[data-countries]').forEach(s=>s.innerHTML=optionList(COUNTRIES.concat(['Other country']),'Select Country'));$$('[data-captcha]').forEach(c=>c.outerHTML=captchaHtml());$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});function initPage(){}</script>
+</body>
+</html>

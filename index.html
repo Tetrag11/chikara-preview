@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chikara LLC – Japanese Used Car Exporter</title>
+<meta name="description" content="Chikara LLC exports quality used cars, buses, trucks, bikes and machinery from Japan to buyers worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <!-- Banner slider -->
+  <section class="hero" aria-label="Featured">
+    <div class="slides" id="slides"></div>
+    <button class="s-arrow prev" aria-label="Previous slide" data-icon="chevronLeft"></button>
+    <button class="s-arrow next" aria-label="Next slide" data-icon="chevronRight"></button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- Search -->
+  <section class="search" aria-label="Search stock">
+    <h4><span data-icon="car"></span>Your Japan Car Search Starts Here</h4>
+    <form action="stock.html" id="qs">
+      <select name="cat" aria-label="Category"><option value="">Select Category</option><option value="cars">Cars &amp; Vans</option><option value="buses">Bus</option><option value="trucks">Trucks</option><option value="bikes">Bikes</option><option value="machinery">Machinery</option></select>
+      <select name="make" aria-label="Make" id="qs-make"></select>
+      <select name="model" aria-label="Model" id="qs-model"><option value="">Select Model</option></select>
+      <select name="yf" aria-label="Year from" id="qs-yf"></select>
+      <select name="yt" aria-label="Year to" id="qs-yt"></select>
+      <input name="kw" placeholder="Keywords" aria-label="Keywords">
+      <button class="btn btn-red" type="submit">Search</button>
+    </form>
+  </section>
+
+  <!-- Brands + body types -->
+  <section class="sec-sm" style="padding-top:44px">
+    <div class="wrap">
+      <h2 class="sec-title">Top Brands In The Spotlight</h2>
+      <div class="tiles" id="brands"></div>
+      <h2 class="sec-title">Body Types In The Spotlight</h2>
+      <div class="tiles" id="bodies"></div>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="sec sec-grey">
+    <div class="wrap welcome">
+      <div>
+        <div class="k">Welcome To</div>
+        <h2>Chikara LLC</h2>
+        <div class="imgL"><img src="https://www.chikarausedvehicles.jp/images/home/welcomeLeftImg-new.jpg" alt="Chikara LLC sales team" width="543" height="337"></div>
+      </div>
+      <div>
+        <div class="video-thumb" data-video>
+          <img src="https://www.chikarausedvehicles.jp/images/home/welcomeRightImg.jpg" alt="Watch the Chikara LLC video" width="586" height="260">
+          <div class="play"><span data-icon="play"></span></div>
+        </div>
+        <div class="txt" style="margin-left:0">
+          <p>Chikara LLC is a trusted name in the Japan used vehicle industry. Since its establishment in 2020, the company has grown steadily by offering a wide selection of quality vehicles, including used cars, buses, trucks, construction machinery, motorcycles, and auto parts.</p>
+          <a class="btn btn-red chev2" href="about.html">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured inventory -->
+  <section class="sec" id="inventory">
+    <div class="wrap">
+      <div class="kicker">Featured Inventory</div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="cats"></div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="sec why">
+    <div class="inner wrap">
+      <div class="k">Why Choose Us</div>
+      <h2>Connecting <span>Japan's</span> Best Cars to the World</h2>
+      <div class="why-grid" id="why"></div>
+    </div>
+  </section>
+
+  <!-- News / testimonials / social -->
+  <section class="sec" style="background:#f7f7f7">
+    <div class="wrap cards4">
+      <article class="scard">
+        <span class="pill">LATEST NEWS</span>
+        <h3><div>Latest <span>News</span></div></h3>
+        <div class="frame"><img id="news-img" alt=""></div>
+        <div class="t" id="news-t"></div>
+        <div class="d" id="news-d"></div>
+        <div class="bottom"><a class="btn btn-red chev2" href="news.html">View All</a></div>
+      </article>
+      <article class="scard">
+        <span class="pill">OUR HAPPY CUSTOMER</span>
+        <h3><div>Testimonials</div></h3>
+        <div class="t-slider" id="tslider"></div>
+        <div class="bottom" style="text-align:right"><a class="btn btn-red chev2" href="testimonials.html">View All</a></div>
+      </article>
+      <article class="scard">
+        <span class="pill">SOCIALIZE WITH US</span>
+        <h3><div>Connect With <span>Us</span></div><a href="#" target="_blank" rel="noopener">Visit</a></h3>
+        <div class="fb">
+          <div class="cover"><b>GLOBAL AUTO EXPORTS</b><span class="f" data-icon="facebook"></span></div>
+          <div class="prof"><span class="av"><img src="https://www.chikarausedvehicles.jp/images/logo.png" alt=""></span><div><b>Chikara LLC</b><small>58 followers</small></div></div>
+          <div class="body">We are a trusted Japanese used vehicle exporter based in Saitama. Choose from our large stock of quality vehicles.<br><span style="color:#555">Used vehicles · +81 70-6437-0854</span></div>
+          <a class="follow" href="#" target="_blank" rel="noopener"><span data-icon="facebook"></span>Follow</a>
+        </div>
+        <small style="color:#888;margin-top:8px;font-size:11px">Facebook page plugin goes here</small>
+      </article>
+      <article class="scard">
+        <span class="pill">WATCH US ON</span>
+        <h3><div>You <span>Tube</span></div><a href="#" target="_blank" rel="noopener">Visit</a></h3>
+        <div class="video-thumb" style="margin:0;border:0" data-video>
+          <img src="https://www.chikarausedvehicles.jp/images/youtubeImg.png" alt="Chikara LLC on YouTube">
+          <div class="play"><span data-icon="play"></span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Auction halls -->
+  <section class="sec">
+    <div class="auction-band">
+      <h2>Access All <span>Major Auction</span><br>Halls in Japan</h2>
+      <div>
+        <p>Browse from a massive selection of over 100,000 vehicles across all major Japanese auction houses. Enjoy real-time updates every week to find the best deals faster.</p>
+        <div class="alogos" id="alogos"></div>
+        <a class="btn btn-red chev2" href="register.html">Register Now</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+  /* slider */
+  const S=$('#slides'), D=$('#dots');
+  S.innerHTML=BANNERS.map((b,i)=>`<a class="slide ${i?'':'on'}" href="${b[2]}"><img src="${SITE}/images/home/${b[0]}.jpg" alt="${b[1]}" ${i?'loading="lazy"':''}></a>`).join('');
+  D.innerHTML=BANNERS.map((b,i)=>`<button class="${i?'':'on'}" aria-label="Slide ${i+1}"></button>`).join('');
+  let cur=0,timer;
+  const go=n=>{cur=(n+BANNERS.length)%BANNERS.length;$$('.slide',S).forEach((s,i)=>s.classList.toggle('on',i===cur));$$('button',D).forEach((d,i)=>d.classList.toggle('on',i===cur));};
+  const auto=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5000);};
+  $('.s-arrow.prev').onclick=()=>{go(cur-1);auto();}; $('.s-arrow.next').onclick=()=>{go(cur+1);auto();};
+  $$('button',D).forEach((d,i)=>d.onclick=()=>{go(i);auto();}); auto();
+
+  /* search */
+  $('#qs-make').innerHTML=optionList(MAKES,'Select Make');
+  $('#qs-yf').innerHTML=optionList(YEARS,'Year From'); $('#qs-yt').innerHTML=optionList(YEARS,'Year To');
+  $('#qs-make').onchange=e=>{const m=[...new Set(STOCK.filter(v=>v.make===e.target.value).map(v=>v.model))].sort();$('#qs-model').innerHTML=optionList(m,'Select Model');};
+
+  /* tiles */
+  $('#brands').innerHTML=BRANDS.map(([n,x,y,w,h])=>`<a class="tile" href="stock.html?make=${encodeURIComponent(n)}">${sprite(x,y,w,h)}<span>${n}</span></a>`).join('');
+  const bodyCat={'Bus':'buses','Trucks':'trucks','Pick Up':'trucks'};
+  $('#bodies').innerHTML=BODY_TYPES.map(([n,x,y,w,h])=>`<a class="tile" href="stock.html?${bodyCat[n]?'cat='+bodyCat[n]:'cat=cars&body='+encodeURIComponent(n)}">${sprite(x,y,w,h)}<span>${n}</span></a>`).join('');
+
+  /* featured inventory: all categories, 5 per row */
+  $('#tabs').innerHTML=CATEGORIES.map(([k,l],i)=>`<button class="tab ${i?'':'on'}" role="tab" data-k="${k}">${l}</button>`).join('');
+  $('#cats').innerHTML=CATEGORIES.map(([k,l])=>{const list=STOCK.filter(v=>v.group===k);return `<div class="cat-block" id="cat-${k}"><div class="cat-head"><h3>${l}</h3><a href="stock.html?cat=${k==='latest'?'':k}">View All</a></div><div class="grid5">${list.map(card).join('')}</div></div>`;}).join('');
+  $$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#cat-'+t.dataset.k).scrollIntoView({behavior:'smooth'});});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.id.slice(4);$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.k===k));}}),{rootMargin:'-40% 0px -55% 0px'});
+  $$('.cat-block').forEach(b=>io.observe(b));
+
+  /* why choose us */
+  const WHY=[['Price',2,136,36,36,'At Chikara LLC, we provide high-quality vehicles from around the world at competitive prices, ensuring every purchase delivers the best value for your investment.'],
+    ['Quality',44,136,36,36,'We deliver top-quality, reliable vehicles, rigorously inspected daily to ensure peak performance and your complete satisfaction.'],
+    ['Delivery and Shipping',86,136,63,36,'We partner with global clients to provide flexible, reliable, and efficient delivery solutions, ensuring seamless supply chain success.'],
+    ['Efficiency',154,136,36,36,'We deliver top-quality, reliable vehicles, rigorously inspected daily to ensure peak performance and your complete satisfaction.']];
+  $('#why').innerHTML=WHY.map(([t,x,y,w,h,d])=>`<div class="why-item"><h4>${sprite(x,y,w,h)}${t}</h4><p>${d}</p></div>`).join('');
+
+  /* news + testimonials */
+  const n=NEWS[0]; $('#news-img').src=NEWSIMG+n[0]+'.jpg'; $('#news-img').alt=n[1]; $('#news-t').textContent=n[1]; $('#news-d').textContent=n[3];
+  $('#news-t').title=n[1];
+  const T=$('#tslider');
+  T.innerHTML=TESTIMONIALS.map((t,i)=>`<div class="tslide ${i?'':'on'}"><div class="frame"><img src="${TIMG}${t[0]}.jpg" alt="${t[1]}, ${t[2]}"></div><div class="t">${t[1].toUpperCase()} <small style="color:#888;font-weight:500">· ${t[2]}</small></div><div class="stars">${icon('star').repeat(5)}</div><div class="d" style="margin-top:6px">${t[4]}</div></div>`).join('')+`<button class="t-nav p" aria-label="Previous">${icon('chevronLeft')}</button><button class="t-nav n" aria-label="Next">${icon('chevronRight')}</button>`;
+  let ti=0;const tg=k=>{ti=(k+TESTIMONIALS.length)%TESTIMONIALS.length;$$('.tslide',T).forEach((s,i)=>s.classList.toggle('on',i===ti));};
+  $('.t-nav.p',T).onclick=()=>tg(ti-1); $('.t-nav.n',T).onclick=()=>tg(ti+1); setInterval(()=>tg(ti+1),6000);
+
+  /* auction logos (from current site sprite) */
+  $('#alogos').innerHTML=AUCTION_LOGOS.map(([x,y])=>sprite(x,y,82,35)).join('');
+
+  $$('[data-video]').forEach(v=>v.onclick=()=>toast('The company video will play here (YouTube embed).'));
+}
+</script>
+</body>
+</html>

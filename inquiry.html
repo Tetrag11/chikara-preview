@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Car Inquiry | Chikara LLC</title>
+<meta name="description" content="Car Inquiry – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="stock">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><a href="stock.html">Stock</a><span data-icon="chevronRight"></span><span>Car Inquiry</span></div><h1>Car Inquiry</h1></div></section><nav class="subnav"><div class="wrap"><a href="stock.html" class="">All Stock</a><a href="stock.html?cat=discounted" class="">Discount Car</a><a href="inquiry.html" class="on">Car Inquiry</a><a href="faq.html" class="">FAQ</a><a href="how-to-buy.html" class="">How to Buy From Stock</a></div></nav>
+<section class="sec"><div class="wrap two" style="grid-template-columns:1fr 1.4fr">
+ <div class="prose"><h2 class="h-big" style="margin:0 0 12px">Can’t find the <span>right vehicle?</span></h2><p>Tell us what you’re looking for. We’ll check our stock and Japan’s auctions and come back to you with options and prices.</p>
+  <div style="display:grid;gap:10px;margin:18px 0"><div class="check"><span data-icon="check" style="color:var(--green)"></span>Access to 100,000+ vehicles at auction</div><div class="check"><span data-icon="check" style="color:var(--green)"></span>Free quote, delivered to your port</div><div class="check"><span data-icon="check" style="color:var(--green)"></span>Reply within one business day</div></div>
+  <a class="btn btn-green" data-wa href="#"><span data-icon="whatsapp"></span>Prefer WhatsApp? Chat now</a></div>
+ <div class="card"><h3>Vehicle details</h3><form class="form" data-demo>
+  <div class="row"><div class="field"><label>Name <b>*</b></label><div style="display:grid;grid-template-columns:96px 1fr;gap:8px"><select aria-label="Title"><option>Select Title</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option></select><input required aria-label="Name"></div></div>
+  <div class="field"><label>Email <b>*</b></label><input type="email" required></div></div>
+  <div class="row"><div class="field"><label>Country <b>*</b></label><select required data-countries></select></div><div class="field"><label>Phone / WhatsApp <b>*</b></label><input required></div></div>
+  <div class="row"><div class="field"><label>Make</label><select data-makes></select></div><div class="field"><label>Model</label><input placeholder="e.g. Coaster"></div></div>
+  <div class="row"><div class="field"><label>Year from</label><select data-years></select></div><div class="field"><label>Year to</label><select data-years></select></div></div>
+  <div class="row"><div class="field"><label>Budget (USD)</label><input placeholder="e.g. 15,000"></div><div class="field"><label>Destination port</label><input placeholder="e.g. Mombasa"></div></div>
+  <div class="field"><label>Message <b>*</b> <span style="font-weight:400;color:var(--muted)">(max 250 characters)</span></label><textarea required maxlength="250" placeholder="Anything else we should know?"></textarea></div>
+  <div class="field"><label>Security <b>*</b></label><div data-captcha></div></div>
+  <label class="check"><input type="checkbox" required> I agree to the <a class="red" href="privacy.html">privacy policy</a>.</label>
+  <div><button class="btn btn-red btn-lg" type="submit"><span data-icon="send"></span>Send</button></div>
+  <div class="form-ok">Thank you. Our sales team will reply within one business day (Japan time).</div>
+</form></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>$$('[data-countries]').forEach(s=>s.innerHTML=optionList(COUNTRIES.concat(['Other country']),'Select Country'));$$('[data-captcha]').forEach(c=>c.outerHTML=captchaHtml());$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});function initPage(){$$('[data-makes]').forEach(s=>s.innerHTML=optionList(MAKES,'Any make'));$$('[data-years]').forEach(s=>s.innerHTML=optionList(YEARS,'Any'));if(matchMedia('(max-width:900px)').matches)$('.two').style.gridTemplateColumns='1fr';}</script>
+</body>
+</html>

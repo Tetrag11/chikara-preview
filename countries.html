@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Countries We Serve | Chikara LLC</title>
+<meta name="description" content="Countries We Serve – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><span>Countries We Serve</span></div><h1>Countries We Serve</h1></div></section>
+<section class="sec"><div class="wrap">
+ <p style="max-width:760px;color:#444">Choose your country to see prices with shipping to your port. We’ll remember your choice on this device.</p>
+ <div class="field" style="max-width:420px;margin:16px 0 24px"><input id="cq" placeholder="Search for your country"></div>
+ <div class="country-grid" id="cg"></div>
+ <div class="card" style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--navy-soft);border:0"><div><h3 style="margin:0">Don’t see your country?</h3><p style="margin:4px 0 0;color:#444">Ask us. We may still be able to ship to you.</p></div><a class="btn btn-navy" href="inquiry.html">Ask about my country</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+ const draw=()=>{const q=$('#cq').value.toLowerCase();$('#cg').innerHTML=COUNTRIES.filter(c=>c.toLowerCase().includes(q)).map(c=>`<a href="#" data-c="${c}">${c}${icon('chevronRight')}</a>`).join('');};
+ $('#cq').oninput=draw;draw();
+ $('#cg').onclick=e=>{const a=e.target.closest('[data-c]');if(!a)return;e.preventDefault();try{localStorage.setItem('ck_country',a.dataset.c);}catch(x){}$$('[data-country]').forEach(x=>x.textContent=a.dataset.c);toast('Shipping to '+a.dataset.c+'. Prices will include shipping to your port.');};
+}</script>
+</body>
+</html>

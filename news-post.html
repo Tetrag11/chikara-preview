@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>News | Chikara LLC</title>
+<meta name="description" content="News – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main>
+<div id="post"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+ const i=+new URLSearchParams(location.search).get('n')||0, n=NEWS[i]||NEWS[0];
+ document.title=n[1]+' | Chikara LLC';
+ const rel=STOCK.filter(v=>v.group==='latest').slice(0,5);
+ $('#post').innerHTML=pageHead(n[1],[['News','news.html'],'Article'])+`
+ <section class="sec"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px" id="pw">
+  <article class="prose" style="max-width:none"><img src="${NEWSIMG}${n[0]}.jpg" alt="" style="width:100%;border-radius:4px;margin-bottom:18px"><span class="date red" style="font-weight:600">${n[2]}</span>
+   <p style="font-size:17px;margin-top:10px">${n[3]}</p>
+   <h2>What to look for</h2><p>Full article text loads from the news manager. This template shows the reading width, image and heading styles.</p>
+   <div class="card" style="background:var(--navy);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0"><div><h3 style="color:#fff;margin:0">Ready to buy from Japan?</h3><p style="margin:4px 0 0;color:#cfcff2">Browse our stock or ask our team for help.</p></div><div style="display:flex;gap:8px"><a class="btn btn-red" href="stock.html">View Stock</a><a class="btn btn-green" href="${waLink('Hello, I read your article: '+n[1])}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a></div></div>
+   <h2>Next steps</h2><p>Send us an inquiry with your destination port and budget, and we’ll send you a CIF quote.</p>
+  </article>
+  <aside><div class="card"><h3>Latest News</h3>${NEWS.filter((x,j)=>j!==i).slice(0,4).map((x,j)=>`<a href="news-post.html?n=${NEWS.indexOf(x)}" style="display:grid;grid-template-columns:80px 1fr;gap:10px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:#333"><img src="${NEWSIMG}${x[0]}.jpg" alt="" style="aspect-ratio:16/10;object-fit:cover;border-radius:3px">${x[1]}</a>`).join('')}</div></aside>
+ </div></section>
+ <section class="sec sec-grey"><div class="wrap"><div class="cat-head" style="margin-top:0"><h3>Latest Vehicles</h3><a href="stock.html">View All</a></div><div class="grid5">${rel.map(card).join('')}</div></div></section>`;
+ if(matchMedia('(max-width:900px)').matches) $('#pw').style.gridTemplateColumns='1fr';
+}</script>
+</body>
+</html>

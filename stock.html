@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Japanese Used Cars | Chikara LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="stock">
+<div id="site-header"></div>
+<main class="wrap">
+  <div class="crumb-bar"><div class="path"><a href="index.html">Home</a><span>|</span><span style="color:#444">Stock List</span><span>|</span><span style="color:#444" id="crumb-cat">All Stock</span></div><span>Total Records : <b id="total" style="color:var(--red)">0</b></span></div>
+
+  <div class="stock-layout">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <div class="fh">Search Vehicles <span style="display:flex;gap:12px;align-items:center"><a href="stock.html">Reset</a><button type="button" id="close-filters" aria-label="Close filters" style="background:none;border:0;color:#fff;cursor:pointer;display:none">✕</button></span></div>
+      <form class="fb2" id="ff">
+        <input name="kw" placeholder="Keyword or Stock No." aria-label="Keyword">
+        <select name="cat" aria-label="Category"><option value="">Select Type</option><option value="cars">Cars &amp; Vans</option><option value="buses">Bus</option><option value="trucks">Trucks</option><option value="bikes">Bikes</option><option value="machinery">Machinery</option><option value="discounted">Discounted</option></select>
+        <select name="make" aria-label="Make" id="f-make"></select>
+        <select name="model" aria-label="Model" id="f-model"><option value="">Select Model</option></select>
+        <div class="pair"><select name="yf" id="f-yf" aria-label="Year from"></select><select name="yt" id="f-yt" aria-label="Year to"></select></div>
+        <div class="pair"><select name="mf" aria-label="Mileage from"><option value="">Mileage From</option><option>10,000</option><option>50,000</option><option>100,000</option><option>200,000</option></select><select name="mt" aria-label="Mileage to"><option value="">Mileage To</option><option>50,000</option><option>100,000</option><option>200,000</option><option>300,000</option></select></div>
+        <div class="pair"><select name="pf" aria-label="Price from"><option value="">Price From</option><option value="2000">2,000 USD</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option></select><select name="pt" aria-label="Price to"><option value="">Price To</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option><option value="20000">20,000 USD</option><option value="50000">50,000 USD</option></select></div>
+        <div class="pair"><select name="ef" aria-label="Engine from"><option value="">Engine From</option><option value="250">250 CC</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option></select><select name="et" aria-label="Engine to"><option value="">Engine To</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option><option value="5000">5,000 CC</option></select></div>
+        <div class="grp"><b>Fuel</b><div class="chips"><label><input type="checkbox" name="fuel" value="Gasoline">Gasoline</label><label><input type="checkbox" name="fuel" value="Diesel">Diesel</label><label><input type="checkbox" name="fuel" value="Hybrid">Hybrid</label></div></div>
+        <div class="grp"><b>Steering</b><div class="chips"><label><input type="checkbox" name="steer" value="RHD">RHD</label><label><input type="checkbox" name="steer" value="LHD">LHD</label></div></div>
+        <div class="grp"><b>Status</b><div class="chips"><label><input type="checkbox" name="status" value="Available">Available</label><label><input type="checkbox" name="status" value="Reserved">Reserved</label><label><input type="checkbox" name="status" value="Sold">Sold Out</label></div></div>
+        <button class="btn btn-red btn-block" type="submit">Search</button>
+      </form>
+    </aside>
+
+    <section>
+      <div class="cat-chips" id="chips"></div>
+      <div class="toolbar">
+        <div><button class="btn btn-ghost" id="open-filters" style="display:none;padding:7px 12px;margin-right:8px">Filters</button>Showing <b id="count">0</b> vehicles</div>
+        <div class="ctl">
+          <select id="sort" aria-label="Sort"><option value="new">Sort: Newest</option><option value="pa">Price: Low to High</option><option value="pd">Price: High to Low</option><option value="ya">Year: Old to New</option><option value="yd">Year: New to Old</option></select>
+          <select aria-label="Currency"><option>USD</option><option>JPY</option><option>GBP</option><option>EUR</option><option>AUD</option><option>NZD</option><option>CAD</option></select>
+          <div class="view-t"><button id="v-list" class="on" aria-label="List view"></button><button id="v-grid" aria-label="Grid view"></button></div>
+        </div>
+      </div>
+      <div id="results"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+  const P=new URLSearchParams(location.search), f=$('#ff');
+  $('#f-make').innerHTML=optionList(MAKES,'Select Make');
+  $('#f-yf').innerHTML=optionList(YEARS,'Year From'); $('#f-yt').innerHTML=optionList(YEARS,'Year To');
+  const fillModels=()=>{const m=[...new Set(STOCK.filter(v=>v.make===f.make.value).map(v=>v.model))].sort();$('#f-model').innerHTML=optionList(m,'Select Model');};
+  f.make.onchange=fillModels;
+  for(const [k,v] of P){ if(f[k]&&f[k].tagName){ if(k==='make'){f.make.value=v;fillModels();} else f[k].value=v; } }
+  $('#v-list').innerHTML=icon('list'); $('#v-grid').innerHTML=icon('grid');
+  $('#open-filters').innerHTML=icon('sliders')+' Filters';
+  if(matchMedia('(max-width:900px)').matches){ $('#open-filters').style.display='inline-flex'; $('#close-filters').style.display='block'; }
+  $('#close-filters').onclick=()=>$('#filters').classList.remove('open');
+  $('#open-filters').onclick=()=>$('#filters').classList.add('open');
+  const CH=[['','All Stock'],['cars','Cars & Vans'],['buses','Buses'],['trucks','Trucks'],['bikes','Bikes'],['machinery','Machinery'],['discounted','Discount Cars']];
+  const drawChips=()=>$('#chips').innerHTML=CH.map(([k,l])=>`<button class="${(f.cat.value||'')===k?'on':''}" data-c="${k}">${l}</button>`).join('');
+  $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;f.cat.value=b.dataset.c;run();};
+  let view='list', pg=1;
+  $('#pager').onclick=e=>{const a=e.target.closest('[data-pg]');if(!a)return;e.preventDefault();pg=+a.dataset.pg;run(true);scrollTo({top:0,behavior:'smooth'});};
+  const num=s=>parseInt(String(s).replace(/[^\d]/g,''))||0;
+  function run(keepPage){
+    if(keepPage!==true) pg=1;
+    const q=new FormData(f); const kw=(q.get('kw')||'').toLowerCase().trim();
+    const fuels=q.getAll('fuel'), st=q.getAll('status'), steer=q.getAll('steer');
+    let L=STOCK.filter(v=>{
+      const c=q.get('cat'); if(c==='discounted'){ if(!v.was) return false; } else if(c && v.cat!==c) return false;
+      if(q.get('make') && v.make!==q.get('make')) return false;
+      if(q.get('model') && v.model!==q.get('model')) return false;
+      if(q.get('yf') && +v.year < +q.get('yf')) return false;
+      if(q.get('yt') && +v.year > +q.get('yt')) return false;
+      if(q.get('pf') && v.price < +q.get('pf')) return false;
+      if(q.get('pt') && v.price > +q.get('pt')) return false;
+      if(q.get('ef') && num(v.cc) < +q.get('ef')) return false;
+      if(q.get('et') && num(v.cc) > +q.get('et')) return false;
+      if(q.get('mf') && num(v.km) < num(q.get('mf'))) return false;
+      if(q.get('mt') && num(v.km) > num(q.get('mt'))) return false;
+      if(fuels.length && !fuels.includes(v.fuel)) return false;
+      if(st.length && !st.includes(v.status)) return false;
+      if(steer.length && !steer.includes(v.steering)) return false;
+      if(kw && !(v.title+' '+v.id+' '+v.cat).toLowerCase().includes(kw)) return false;
+      return true;
+    });
+    const s=$('#sort').value;
+    if(s==='pa')L.sort((a,b)=>a.price-b.price); if(s==='pd')L.sort((a,b)=>b.price-a.price);
+    if(s==='ya')L.sort((a,b)=>a.year-b.year); if(s==='yd')L.sort((a,b)=>b.year-a.year);
+    $('#count').textContent=L.length; $('#total').textContent=L.length.toLocaleString();
+    $('#crumb-cat').textContent=(CH.find(c=>c[0]===(f.cat.value||''))||CH[0])[1];
+    $('#results').className=view==='grid'?'grid5':'';
+    $('#results').style.gridTemplateColumns=view==='grid'?'repeat(auto-fill,minmax(200px,1fr))':'';
+    const per=view==='grid'?20:10, pages=Math.max(1,Math.ceil(L.length/per)); if(pg>pages) pg=1;
+    const shown=L.slice((pg-1)*per,pg*per);
+    $('#results').innerHTML=L.length?shown.map(view==='grid'?card:row).join(''):`<div class="empty">No vehicles match your search. <a class="red" href="inquiry.html">Send us a car inquiry</a> and we'll find one for you.</div>`;
+    $('#pager').innerHTML=pages>1?[...Array(pages)].map((_,i)=>`<a href="#" data-pg="${i+1}" class="${i+1===pg?'on':''}">${i+1}</a>`).join('')+(pg<pages?`<a href="#" data-pg="${pg+1}">Next »</a>`:''):'';
+    drawChips(); syncActs();
+  }
+  f.onsubmit=e=>{e.preventDefault();$('#filters').classList.remove('open');run();scrollTo({top:0,behavior:'smooth'});};
+  f.onchange=run; $('#sort').onchange=run;
+  $('#v-list').onclick=()=>{view='list';$('#v-list').classList.add('on');$('#v-grid').classList.remove('on');run();};
+  $('#v-grid').onclick=()=>{view='grid';$('#v-grid').classList.add('on');$('#v-list').classList.remove('on');run();};
+  run();
+}
+</script>
+</body>
+</html>

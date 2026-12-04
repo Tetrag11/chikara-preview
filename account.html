@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My Account | Chikara LLC</title>
+<meta name="description" content="My Account – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><span>My Account</span></div><h1>My Account</h1></div></section>
+<section class="sec"><div class="wrap acct-layout">
+ <aside class="acct-nav"><div class="u"><b>James M.</b><small>you@example.com</small></div>
+  <a href="#saved" class="on" data-t="saved"><span data-icon="heart"></span>Saved vehicles</a><a href="#inq" data-t="inq"><span data-icon="inbox"></span>My inquiries</a><a href="#alerts" data-t="alerts"><span data-icon="bell"></span>Email alerts</a><a href="#profile" data-t="profile"><span data-icon="user"></span>Profile</a><a href="login.html"><span data-icon="logout"></span>Logout</a></aside>
+ <div>
+  <section data-p="saved"><h2 style="font-size:24px;margin-bottom:14px">Saved vehicles</h2><div class="grid5" id="saved" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div></section>
+  <section data-p="inq" hidden><h2 style="font-size:24px;margin-bottom:14px">My inquiries</h2><table class="tbl"><thead><tr><th>Inquiry</th><th>Vehicle</th><th>Date</th><th>Status</th></tr></thead><tbody>
+   <tr><td>#1042</td><td>Toyota Coaster (2000)</td><td>01 Dec 2026</td><td><span class="status g">Replied</span></td></tr><tr><td>#1037</td><td>Auction request: Hino Liesse</td><td>24 Nov 2026</td><td><span class="status a">In progress</span></td></tr><tr><td>#1021</td><td>Honda Vezel (2019)</td><td>09 Nov 2026</td><td><span class="status x">Closed</span></td></tr></tbody></table></section>
+  <section data-p="alerts" hidden><h2 style="font-size:24px;margin-bottom:14px">Email alerts</h2><div class="card" style="display:grid;gap:12px">
+   <label class="check"><input type="checkbox" checked> Price drops on my saved vehicles</label><label class="check"><input type="checkbox" checked> New vehicles matching my searches</label><label class="check"><input type="checkbox" checked> Replies to my inquiries</label><label class="check"><input type="checkbox"> News and offers</label><button class="btn btn-navy" style="justify-self:start" onclick="toast('Saved')">Save</button></div></section>
+  <section data-p="profile" hidden><h2 style="font-size:24px;margin-bottom:14px">Profile</h2><form class="card form" data-demo="Profile saved"><div class="row"><div class="field"><label>Name</label><input value="James M."></div><div class="field"><label>Email</label><input value="you@example.com"></div></div><div class="row"><div class="field"><label>Country</label><select data-countries></select></div><div class="field"><label>Phone / WhatsApp</label><input value="+254 ..."></div></div><button class="btn btn-navy" style="justify-self:start">Save changes</button><hr style="border:0;border-top:1px solid var(--line);width:100%"><button type="button" class="btn btn-outline" style="justify-self:start" onclick="toast('Account deletion would be confirmed here')">Delete my account</button></form></section>
+ </div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>$$('[data-countries]').forEach(s=>s.innerHTML=optionList(COUNTRIES.concat(['Other country']),'Select Country'));$$('[data-captcha]').forEach(c=>c.outerHTML=captchaHtml());$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});
+function initPage(){
+ const draw=()=>{const f=store.get('fav');const L=(f.length?f.map(vById).filter(Boolean):STOCK.filter(v=>v.group==='buses').slice(0,3));$('#saved').innerHTML=L.map(card).join('')+(f.length?'':'<p style="grid-column:1/-1;color:var(--muted);font-size:13px">Sample saved vehicles. Tap the heart on any vehicle to save it.</p>');syncActs();};
+ draw();
+ $$('.acct-nav [data-t]').forEach(a=>a.onclick=e=>{e.preventDefault();$$('.acct-nav a').forEach(x=>x.classList.toggle('on',x===a));$$('[data-p]').forEach(s=>s.hidden=s.dataset.p!==a.dataset.t);});
+}</script>
+</body>
+</html>

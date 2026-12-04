@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact Us | Chikara LLC</title>
+<meta name="description" content="Contact Us – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><span>Contact Us</span></div><h1>Contact Us</h1></div></section><nav class="subnav"><div class="wrap"><a href="about.html" class="">Company Profile</a><a href="bank.html" class="">Bank Details</a><a href="why-choose-us.html" class="">Why Choose Us</a><a href="photo-gallery.html" class="">Photo Gallery</a><a href="our-team.html" class="">Our Team</a><a href="testimonials.html" class="">Testimonial</a><a href="contact.html" class="on">Contact Us</a></div></nav>
+<section class="sec"><div class="wrap two" style="grid-template-columns:1.3fr 1fr">
+ <div class="card"><h3>Send us a message</h3><form class="form" data-demo>
+  <div class="row"><div class="field"><label>Name <b>*</b></label><div style="display:grid;grid-template-columns:96px 1fr;gap:8px"><select aria-label="Title"><option>Select Title</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option></select><input required aria-label="Name"></div></div>
+  <div class="field"><label>Email <b>*</b></label><input type="email" required></div></div>
+  <div class="row"><div class="field"><label>Country <b>*</b></label><select required data-countries></select></div><div class="field"><label>Phone / WhatsApp <b>*</b></label><input required></div></div>
+  
+  <div class="field"><label>Message <b>*</b> <span style="font-weight:400;color:var(--muted)">(max 250 characters)</span></label><textarea required maxlength="250" placeholder="How can we help?"></textarea></div>
+  <div class="field"><label>Security <b>*</b></label><div data-captcha></div></div>
+  <label class="check"><input type="checkbox" required> I agree to the <a class="red" href="privacy.html">privacy policy</a>.</label>
+  <div><button class="btn btn-red btn-lg" type="submit"><span data-icon="send"></span>Send</button></div>
+  <div class="form-ok">Thank you. Our sales team will reply within one business day (Japan time).</div>
+</form></div>
+ <div style="display:grid;gap:20px;align-content:start">
+  <div class="card"><h3>Chikara LLC</h3>
+   <div class="fct"><span data-icon="pin"></span><span>1607-13 Kamekubo, Fujimino City, Saitama, Japan, 356-0051</span></div>
+   <a class="fct big" data-wa href="#"><span data-icon="whatsapp"></span><span>+81-70-6437-0854 <small style="font-weight:500;font-size:13px;color:#555">(Mobile/WhatsApp)</small></span></a>
+   <div class="fct"><span data-icon="printer"></span><span>+81-4-9210-5255</span></div>
+   <div class="fct"><span data-icon="clock"></span><span>Japan time: <b data-jst></b></span></div>
+   <div class="fct"><span data-icon="globe"></span><span>www.chikarausedvehicles.jp<br>www.chikarausedvehicles.com</span></div>
+   <div class="socials" style="margin-top:6px"><a href="#" aria-label="Facebook" data-icon="facebook"></a><a href="#" aria-label="Instagram" data-icon="instagram"></a><a href="#" aria-label="YouTube" data-icon="youtube"></a><a href="#" aria-label="TikTok" data-icon="tiktok"></a></div>
+  </div>
+  <iframe class="map" title="Chikara LLC location" loading="lazy" src="https://maps.google.com/maps?q=1607-13%20Kamekubo%2C%20Fujimino%2C%20Saitama%2C%20Japan&z=14&output=embed"></iframe>
+ </div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>$$('[data-countries]').forEach(s=>s.innerHTML=optionList(COUNTRIES.concat(['Other country']),'Select Country'));$$('[data-captcha]').forEach(c=>c.outerHTML=captchaHtml());$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});function initPage(){if(matchMedia('(max-width:900px)').matches)$('.two').style.gridTemplateColumns='1fr';}</script>
+</body>
+</html>

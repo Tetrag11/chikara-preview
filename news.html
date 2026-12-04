@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Latest News | Chikara LLC</title>
+<meta name="description" content="Latest News – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><a href="about.html">About Us</a><span data-icon="chevronRight"></span><span>News</span></div><h1>Latest News</h1></div></section>
+<section class="sec"><div class="wrap"><div class="three" id="news"></div>
+<div class="pager"><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><a href="#">Next »</a></div></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+ $('#news').innerHTML=NEWS.map((n,i)=>`<a class="ncard" href="news-post.html?n=${i}"><img loading="lazy" src="${NEWSIMG}${n[0]}.jpg" alt=""><div class="b"><span class="date">${n[2]}</span><h3>${n[1]}</h3><p>${n[3]}</p><span class="more">Read More »</span></div></a>`).join('');
+}</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer Voice | Chikara LLC</title>
+<meta name="description" content="Customer Voice – Chikara LLC, Japanese used vehicle exporter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+<main>
+<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight"></span><a href="about.html">About Us</a><span data-icon="chevronRight"></span><span>Testimonials</span></div><h1>Customer Voice</h1></div></section><nav class="subnav"><div class="wrap"><a href="about.html" class="">Company Profile</a><a href="bank.html" class="">Bank Details</a><a href="why-choose-us.html" class="">Why Choose Us</a><a href="photo-gallery.html" class="">Photo Gallery</a><a href="our-team.html" class="">Our Team</a><a href="testimonials.html" class="on">Testimonial</a><a href="contact.html" class="">Contact Us</a></div></nav>
+<section class="sec"><div class="wrap">
+ <div class="toolbar"><div>Total Records : <b id="tn">0</b></div><div class="ctl"><select id="tc" aria-label="Country"></select></div></div>
+ <div id="tl"></div>
+ <div class="card" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h3 style="margin:0">Bought from us?</h3><p style="margin:4px 0 0;color:#555">Share your experience and a photo of your vehicle.</p></div><a class="btn btn-red" href="contact.html">Write a Review</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+function initPage(){
+ const cs=[...new Set(TESTIMONIALS.map(t=>t[2]))].sort();
+ $('#tc').innerHTML=optionList(cs,'Select Country');
+ const draw=()=>{const c=$('#tc').value;const L=TESTIMONIALS.filter(t=>!c||t[2]===c);$('#tn').textContent=L.length;
+  $('#tl').innerHTML=L.map((t,i)=>`<article class="tcard"><img src="${TIMG}${t[0]}.jpg" alt="${t[1]}, ${t[2]}"><div><div class="stars">${icon('star').repeat(5)}</div><h3>${t[3]}</h3><p style="color:#444">${t[4]}</p><div class="who">${t[1]} <small>· ${t[2]}</small></div><small style="color:var(--muted)">${['18-11-2026','11-11-2026','06-11-2026','28-10-2026','21-10-2026'][i]||''}</small></div></article>`).join('');};
+ $('#tc').onchange=draw; draw();
+}</script>
+</body>
+</html>
