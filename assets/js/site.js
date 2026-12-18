@@ -91,93 +91,115 @@ const store = {
 
 /* ---------- header ---------- */
 const NAV = [
-  ['home', 'Home', 'index.html'],
-  ['about', 'About Us', 'about.html', [['Company Profile','about.html'],['Why Choose Us','why-choose-us.html'],['Photo Gallery','photo-gallery.html'],['Latest News','news.html'],['Our Team','our-team.html'],['Testimonial','testimonials.html'],['Countries We Serve','countries.html'],['Contact Us','contact.html']]],
-  ['bank', 'Bank', 'bank.html'],
-  ['stock', 'Stock', 'stock.html', [['All Stock','stock.html'],['Discount Car','stock.html?cat=discounted'],['Car Inquiry','inquiry.html'],['FAQ','faq.html'],['How to Buy From Stock','how-to-buy.html']]],
-  ['auction', 'Auction', 'auction.html', [['Free Services','auction.html'],['Auction Calendar','auction-calendar.html'],['Auction Terms','auction-terms.html'],['How to Buy From Auction','auction.html#how']]],
-  ['contact', 'Contact Us', 'contact.html']
+  ['stock', 'Stock', 'stock.html', [['All stock','stock.html'],['Cars & vans','stock.html?cat=cars'],['Buses','stock.html?cat=buses'],['Trucks','stock.html?cat=trucks'],['Bikes','stock.html?cat=bikes'],['Machinery','stock.html?cat=machinery'],['Discount cars','stock.html?cat=discounted'],['Compare vehicles','compare.html'],['Car inquiry','inquiry.html']]],
+  ['auction', 'Buy from Auction', 'auction.html', [['Free services','auction.html'],['How to buy from auction','auction.html#how'],['Auction calendar','auction-calendar.html'],['Auction terms','auction-terms.html']]],
+  ['countries', 'Countries', 'countries.html'],
+  ['services', 'Services', 'services.html'],
+  ['reviews', 'Reviews', 'testimonials.html'],
+  ['guides', 'Guides', 'how-to-buy.html', [['How to buy from stock','how-to-buy.html'],['How to buy from auction','auction.html#how'],['FAQ','faq.html'],['Bank & payment','bank.html']]],
+  ['news', 'News', 'news.html'],
+  ['about', 'About', 'about.html', [['Company profile','about.html'],['Why choose us','why-choose-us.html'],['Our team','our-team.html'],['Photo gallery','photo-gallery.html'],['Bank information','bank.html']]],
+  ['contact', 'Contact', 'contact.html']
 ];
+function getCountry() { try { return localStorage.getItem('ck_country'); } catch (e) { return null; } }
 function renderHeader() {
   const h = $('#site-header'); if (!h) return;
   const nav = NAV.map(([k, label, href, sub]) => `<li class="${PAGE === k ? 'active' : ''}"><a href="${href}">${label}${sub ? icon('chevronDown', 'caret') : ''}</a>${sub ? `<ul class="dd">${sub.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul>` : ''}</li>`).join('');
+  const country = getCountry();
   h.innerHTML = `
-  <div class="topbar-outer"><div class="topbar"><div class="wrap">
+  <div class="topbar-outer topbar"><div class="wrap">
     <div class="left">
-      <span class="it jst">${icon('clock')}<span>Japan Time: <span data-jst>--</span></span></span><span class="sep jst">/</span>
-      <a class="it" href="contact.html">${icon('mail')}<span class="mail-t">Send Mail</span></a><span class="sep">/</span>
-      <span class="it">${icon('languages')}<select aria-label="Select language"><option>Select Language</option><option>English</option><option>日本語</option><option>Français</option><option>Español</option><option>Kiswahili</option><option>العربية</option><option>Русский</option></select></span>
-      <span class="sep hide-m">/</span>
-      <a class="it hide-m" href="countries.html">${icon('globe')}<span>Shipping to: <b data-country>Select country</b></span></a>
+      <span class="it hide-m jst">${icon('clock')}<span>Japan time <span data-jst>--</span></span></span>
+      <a class="it hide-m" href="${waLink('Hello Chikara LLC')}" target="_blank" rel="noopener">${icon('phone')}<span>${CONTACT.phone}</span></a>
+      <a class="it hide-m" href="contact.html">${icon('mail')}<span>Send mail</span></a>
     </div>
-    <a class="phone-badge" href="${waLink('Hello Chikara LLC, I have a question.')}" target="_blank" rel="noopener"><span class="wa">${icon('whatsapp')}</span>${CONTACT.phone}</a>
-  </div></div></div>
+    <div class="right">
+      <a class="it on-w" href="countries.html">${icon('globe')}<span><span class="hide-m">Shipping to: </span><span data-country>${country || 'Select country'}</span></span>${icon('chevronDown')}</a>
+      <span class="it lang">${icon('languages')}<a href="#" class="on">EN</a>/<a href="#" data-ja>日本語</a></span>
+    </div>
+  </div></div>
   <header class="header"><div class="wrap">
     <a class="logo" href="index.html"><img src="${SITE}/images/logo.png" alt="Chikara LLC" width="342" height="60"></a>
-    <ul class="nav">${nav}<li><a class="testi" href="testimonials.html">Testimonials</a></li></ul>
-    <div class="account"><a href="register.html" style="display:flex;gap:6px;align-items:center">${icon('login')}Register</a><span class="bar"></span><a href="login.html">Login</a></div>
-    <button class="burger" aria-label="Open menu">${icon('menu')}</button>
+    <ul class="nav">${nav}</ul>
+    <div class="account">
+      <a class="ic" href="account.html#saved" aria-label="Saved vehicles">${icon('heart')}</a>
+      <a class="ic" href="login.html" aria-label="Login or register">${icon('user')}</a>
+      <a class="btn btn-green hide-t" href="${waLink('Hello Chikara LLC, I have a question.')}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a>
+      <button class="burger" aria-label="Open menu">${icon('menu')}</button>
+    </div>
   </div></header>
   <div class="drawer" id="drawer"><div class="scrim"></div><div class="panel">
     <div class="top"><img src="${SITE}/images/logo.png" alt="Chikara LLC"><button class="burger" style="display:block" data-close aria-label="Close menu">${icon('x')}</button></div>
     ${NAV.map(([k, label, href, sub]) => sub ? `<details><summary>${label}${icon('chevronDown')}</summary>${sub.map(([l, u]) => `<a href="${u}">${l}</a>`).join('')}</details>` : `<a class="lnk" href="${href}">${label}${icon('chevronRight')}</a>`).join('')}
-    <a class="lnk" href="testimonials.html">Testimonials${icon('chevronRight')}</a>
-    <a class="lnk" href="account.html">My Account${icon('chevronRight')}</a>
+    <a class="lnk" href="account.html">My account${icon('chevronRight')}</a>
+    <div class="sel"><select aria-label="Shipping to" data-country-sel>${optionList(COUNTRIES, 'Shipping to: select country')}</select><select aria-label="Language"><option>English</option><option>日本語</option></select></div>
     <div class="acct"><a class="btn btn-red" style="flex:1" href="register.html">Register</a><a class="btn btn-ghost" style="flex:1" href="login.html">Login</a></div>
   </div></div>`;
   $$('.burger', h).forEach(b => b.addEventListener('click', () => $('#drawer').classList.toggle('open')));
   $('#drawer .scrim').addEventListener('click', () => $('#drawer').classList.remove('open'));
-  const c = (() => { try { return localStorage.getItem('ck_country'); } catch (e) { return null; } })();
-  if (c) $$('[data-country]').forEach(e => e.textContent = c);
-  const tick = () => { const d = new Date(); const t = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }); const day = d.toLocaleDateString('en-US', { timeZone: 'Asia/Tokyo', weekday: 'long' }); $$('[data-jst]').forEach(e => e.textContent = `${t}, ${day}`); };
+  $('[data-ja]', h).addEventListener('click', e => { e.preventDefault(); toast('The Japanese version opens here (translation in progress).'); });
+  const cs = $('[data-country-sel]', h); if (country) cs.value = country;
+  cs.addEventListener('change', () => setCountry(cs.value));
+  const tick = () => { const d = new Date(); const t = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' }); const day = d.toLocaleDateString('en-US', { timeZone: 'Asia/Tokyo', weekday: 'short' }); $$('[data-jst]').forEach(e => e.textContent = `${t}, ${day}`); };
   tick(); setInterval(tick, 30000);
+}
+function setCountry(c) {
+  try { localStorage.setItem('ck_country', c); } catch (e) {}
+  $$('[data-country]').forEach(x => x.textContent = c);
+  toast('Shipping to ' + c + '. We\u2019ll quote prices to your nearest port.');
 }
 
 /* ---------- footer ---------- */
 function renderFooter() {
   const f = $('#site-footer'); if (!f) return;
+  const col = (t, items) => `<div><h5>${t}</h5><ul>${items.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>`;
   f.innerHTML = `
   <section class="newsletter"><div class="wrap">
-    <div><h3>Get new stock alerts</h3><p>New arrivals and discounted vehicles, straight to your inbox.</p></div>
+    <div><h3>New stock and offers, first</h3><p>A short email when vehicles matching your market arrive.</p></div>
     <form data-demo="Thanks! You're on the list.">
-      <input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-red" type="submit">Subscribe</button>
-      <label><input type="checkbox" required> I agree to receive updates and offers from Chikara LLC.</label>
+      <input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-red" type="submit">Sign up</button>
+      <label><input type="checkbox" required> I agree to receive updates and offers.</label>
     </form>
   </div></section>
   <footer class="footer"><div class="wrap cols">
     <div>
-      <a class="flogo" href="index.html"><img src="${SITE}/images/home/footerLogo.png" alt="Chikara LLC"></a>
+      <a class="flogo" href="index.html"><img src="${SITE}/images/logo.png" alt="Chikara LLC"></a>
       <div class="fct">${icon('pin')}<span>${CONTACT.address}</span></div>
       <a class="fct big" href="${waLink('Hello Chikara LLC')}" target="_blank" rel="noopener">${icon('whatsapp')}<span>${CONTACT.phone}</span></a>
-      <a class="fct" href="contact.html">${icon('mail')}<span>Send Mail</span></a>
-      <div class="fct">${icon('printer')}<span>${CONTACT.fax}</span></div>
+      <a class="fct" href="contact.html">${icon('mail')}<span>Send mail</span></a>
+      <div class="fct">${icon('printer')}<span>${CONTACT.fax} (fax)</span></div>
       <a class="fct" href="https://${CONTACT.web1}" target="_blank" rel="noopener">${icon('globe')}<span>${CONTACT.web1}</span></a>
       <a class="fct" href="https://${CONTACT.web2}" target="_blank" rel="noopener">${icon('globe')}<span>${CONTACT.web2}</span></a>
     </div>
-    <div><h5>MENU</h5><ul>${[['Home','index.html'],['About Us','about.html'],['Stock List','stock.html'],['How To Buy','how-to-buy.html'],['Inquiry','inquiry.html'],['Bank Information','bank.html']].map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>
-    <div><h5>OTHER LINKS</h5><ul>${[['Photo Gallery','photo-gallery.html'],['Why Choose Us','why-choose-us.html'],['Payment','bank.html'],['Auction','auction.html'],['Auction Calendar','auction-calendar.html'],['Countries We Serve','countries.html'],['Contact Us','contact.html']].map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join('')}</ul></div>
+    ${col('Stock', [['All stock','stock.html'],['Cars & vans','stock.html?cat=cars'],['Buses','stock.html?cat=buses'],['Trucks','stock.html?cat=trucks'],['Bikes','stock.html?cat=bikes'],['Machinery','stock.html?cat=machinery'],['Discount cars','stock.html?cat=discounted']])}
+    ${col('Buy', [['Buy from auction','auction.html'],['Auction calendar','auction-calendar.html'],['Auction terms','auction-terms.html'],['Car inquiry','inquiry.html'],['Countries we serve','countries.html'],['Bank information','bank.html']])}
+    ${col('Company', [['About us','about.html'],['Services','services.html'],['Why choose us','why-choose-us.html'],['Our team','our-team.html'],['Photo gallery','photo-gallery.html'],['Customer reviews','testimonials.html'],['News','news.html'],['Contact us','contact.html']])}
     <div>
-      <h5>MEMBER OF</h5>
+      <h5>Member of</h5>
       <div class="members">
-        <a class="jct" href="${CONTACT.jctLink}" target="_blank" rel="noopener" title="JCT Gold Member – view Chikara LLC on JapaneseCarTrade.com" aria-label="JCT Gold Member"></a>
-        <div class="chamber">${CONTACT.chamber}<img src="${SITE}/images/home/yokohama-chamber-logo.png" alt="Yokohama Chamber of Commerce">Membership No.: ${CONTACT.membership}</div>
+        <a class="jct" href="${CONTACT.jctLink}" target="_blank" rel="noopener" title="JCT Gold Member – view Chikara LLC on JapaneseCarTrade.com" aria-label="JCT Gold Member: Chikara LLC on JapaneseCarTrade.com"></a>
+        <div class="chamber"><img src="${SITE}/images/home/yokohama-chamber-logo.png" alt="Yokohama Chamber of Commerce"><span>${CONTACT.chamber}</span><span>Membership No.: ${CONTACT.membership}</span></div>
       </div>
-      <h5 style="margin-top:22px">FOLLOW US</h5>
-      <div class="socials"><a href="#" aria-label="Facebook">${icon('facebook')}</a><span class="sl">/</span><a href="#" aria-label="Instagram">${icon('instagram')}</a><span class="sl">/</span><a href="#" aria-label="YouTube">${icon('youtube')}</a><span class="sl">/</span><a href="#" aria-label="TikTok">${icon('tiktok')}</a></div>
+      <h5 style="margin-top:28px">Follow us</h5>
+      <div class="socials"><a href="#" aria-label="Facebook">${icon('facebook')}</a><a href="#" aria-label="Instagram">${icon('instagram')}</a><a href="#" aria-label="YouTube">${icon('youtube')}</a><a href="#" aria-label="TikTok">${icon('tiktok')}</a></div>
     </div>
   </div>
-  <div class="legal"><div class="wrap"><div class="links"><a href="privacy.html#terms">Terms</a>|<a href="privacy.html">Privacy</a>|<a href="privacy.html#disclaimer">Disclaimer</a>|<a href="sitemap.html">Sitemap</a>|<a href="#" data-cookies>Cookie Settings</a></div><span>© 2026 Chikara LLC. All rights reserved.</span></div></div>
+  <div class="legal"><div class="wrap"><span>© 2026 Chikara LLC. All rights reserved.</span><div class="links"><a href="privacy.html">Privacy policy</a><a href="#" data-cookies>Cookie settings</a><a href="privacy.html#terms">Terms</a><a href="privacy.html#disclaimer">Disclaimer</a><a href="sitemap.html">Sitemap</a></div></div></div>
   </footer>
   <a class="float-wa" href="${waLink('Hello Chikara LLC, I found you on your website.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
   <button class="to-top" aria-label="Back to top">${icon('chevronDown')}</button>
-  <div class="tray" id="tray"><span>${icon('scale')} Compare <b data-cmp-n>0</b></span><div class="thumbs"></div><a class="btn btn-red" href="compare.html" style="padding:7px 14px">Compare now</a><button class="btn btn-ghost" style="padding:6px 10px" data-cmp-clear>Clear</button></div>
+  <div class="tray" id="tray"><span style="display:flex;gap:6px;align-items:center">${icon('scale')} Compare <b data-cmp-n>0</b></span><div class="thumbs"></div><a class="btn btn-red" href="compare.html">Compare now</a><button class="btn btn-ondark" data-cmp-clear>Clear</button></div>
+  <div class="cookie" id="cookie" hidden><h4>We use cookies</h4><p>Necessary cookies keep the site working. With your OK, analytics cookies help us improve it.</p><div class="row2"><button class="btn btn-navy btn-sm" data-ck="all">Accept all</button><button class="btn btn-ghost btn-sm" data-ck="nec">Necessary only</button><a class="btn btn-link btn-sm" href="privacy.html">Privacy policy</a></div></div>
   <div class="toast" id="toast"></div>
   <div class="lightbox" id="lightbox"><button class="x" aria-label="Close">${icon('x')}</button><button class="p" aria-label="Previous">${icon('chevronLeft')}</button><img alt=""><button class="n" aria-label="Next">${icon('chevronRight')}</button></div>`;
   const top = $('.to-top');
   addEventListener('scroll', () => top.classList.toggle('show', scrollY > 600), { passive: true });
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   $('[data-cmp-clear]').addEventListener('click', () => { store.set('cmp', []); updateTray(); syncActs(); });
-  $('[data-cookies]').addEventListener('click', e => { e.preventDefault(); toast('Cookie settings will open here.'); });
+  const ck = $('#cookie'); let seen = null; try { seen = localStorage.getItem('ck_cookie'); } catch (e) {}
+  if (!seen && !navigator.webdriver) ck.hidden = false;
+  $$('[data-ck]', ck).forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('ck_cookie', b.dataset.ck); } catch (e) {} ck.hidden = true; }));
+  $('[data-cookies]').addEventListener('click', e => { e.preventDefault(); ck.hidden = false; });
 }
 
 /* ---------- toast ---------- */
@@ -201,7 +223,7 @@ function syncActs() {
     a.querySelector('[data-act=fav]')?.classList.toggle('on', fav.includes(id));
     a.querySelector('[data-act=cmp]')?.classList.toggle('on', cmp.includes(id));
   });
-  $$('[data-fav-btn]').forEach(b => { const on = fav.includes(b.dataset.favBtn); b.classList.toggle('btn-red', on); b.classList.toggle('btn-outline', !on); b.querySelector('span:last-child').textContent = on ? 'In watchlist' : 'Add to watchlist'; });
+  $$('[data-fav-btn]').forEach(b => { const on = fav.includes(b.dataset.favBtn); b.style.color = on ? 'var(--accent)' : ''; b.querySelector('span:last-child').textContent = on ? 'In watchlist' : 'Add to watchlist'; });
 }
 function updateTray() {
   const cmp = store.get('cmp'), tray = $('#tray'); if (!tray) return;
@@ -234,52 +256,68 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- vehicle card (home grid, 5 per row) ---------- */
+function statusTag(v) {
+  if (v.status === 'Reserved') return '<span class="tag reserved">Reserved</span>';
+  if (v.status === 'Sold') return '<span class="tag sold">Sold</span>';
+  if (v.was) return '<span class="tag reduced">Price reduced</span>';
+  if (v.group === 'latest' && v.isNew) return '<span class="tag new">New arrival</span>';
+  return '<span class="tag available">Available</span>';
+}
+function specLine(v) {
+  const p = [v.year, v.km === '--' ? '' : v.km + ' km', v.cc === '--' ? '' : v.cc + ' cc', v.trans === '--' ? '' : v.trans, v.fuel].filter(Boolean);
+  return p.join(' · ');
+}
+function waMsg(v) { return waLink(`Hello Chikara LLC, I'm interested in ${v.title}, stock no. ${v.id}.`); }
 function card(v) {
-  const priceHtml = v.was ? `<span class="price"><span class="was">${usd(v.was)}</span><span class="disc">${usd(v.price)}</span></span>` : `<span class="price">${usd(v.price)}</span>`;
+  const price = v.was ? `<span class="price"><span class="was">${usd(v.was)}</span><span class="disc">${usd(v.price)}</span></span>` : `<span class="price">${usd(v.price)}</span>`;
   return `<article class="vcard">
-    <a class="ph" href="${vehicleUrl(v)}"><img loading="lazy" src="${v.img}" alt="${v.title}" onerror="this.classList.add('img-fallback')"></a>
+    <a class="ph" href="${vehicleUrl(v)}">${statusTag(v)}<img loading="lazy" src="${v.img}" alt="${v.title}"></a>
     ${acts(v, true)}
-    <a class="nm" href="${vehicleUrl(v)}" title="${v.name}">${v.name}</a>
-    <div class="specs"><div>${icon('calendar')}${v.year}</div><div>${icon('gauge')}${v.km === '--' ? '--' : v.km + ' KM'}</div><div>${icon('engine')}${v.cc === '--' ? '--' : v.cc + ' CC'}</div></div>
-    <div class="foot">${priceHtml}<a class="btn btn-dark" href="${vehicleUrl(v)}">View Detail</a></div>
+    <div class="bd">
+      <span class="stk">Stock no. ${v.id}</span>
+      <a class="nm" href="${vehicleUrl(v)}" title="${v.title}">${v.name}</a>
+      <div class="specs">${specLine(v)}</div>
+      <div class="foot">${price}${v.price ? '<span class="fobn">FOB Japan</span>' : ''}</div>
+      <div class="btns"><a class="btn btn-ghost" href="${vehicleUrl(v)}#quote">Inquire</a><a class="btn btn-green" href="${waMsg(v)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp</a></div>
+    </div>
   </article>`;
 }
 
 /* ---------- list row (stock page) ---------- */
 function row(v) {
-  const rib = v.status === 'Reserved' ? 'reserved' : v.status === 'Sold' ? 'sold' : '';
   return `<article class="lrow">
     <div>
-      <div class="ph"><span class="ribbon ${rib}">${v.status}</span><div class="ph-tools"><button data-zoom="${v.id}" aria-label="View large photo">${icon('expand')}</button></div>
+      <div class="ph">${statusTag(v)}<div class="ph-tools"><button data-zoom="${v.id}" aria-label="View large photo">${icon('expand')}</button></div>
         <a href="${vehicleUrl(v)}"><img loading="lazy" src="${v.img}" alt="${v.title}"></a></div>
       ${acts(v)}
     </div>
-    <div>
+    <div class="bd">
       <div class="top">
-        <div><h3><a href="${vehicleUrl(v)}">${v.title}</a></h3>
-          <div class="meta">Stock No. : <b>${v.id}</b> <span>${icon('pin')} Japan</span></div></div>
-        <div class="fob">FOB : <b>${usd(v.price)}</b>${v.was ? `<s>${usd(v.was)}</s>` : ''}</div>
+        <div><div class="meta">Stock no. <b>${v.id}</b><span>${icon('pin')} ${v.location}</span></div>
+          <h3><a href="${vehicleUrl(v)}">${v.title}</a></h3></div>
+        <div class="fob">${v.was ? `<s>${usd(v.was)}</s>` : ''}<b>${usd(v.price)}</b><span>FOB Japan · CIF on request</span></div>
       </div>
       <div class="spec3">
-        <div>${icon('engine')}${v.cc === '--' ? '--' : v.cc + ' CC'}</div>
-        <div>${icon('gauge')}<span class="${v.km === '--' ? 'ask' : ''}">${v.km === '--' ? 'ASK' : v.km + ' KM'}</span></div>
+        <div>${icon('engine')}${v.cc === '--' ? '--' : v.cc + ' cc'}</div>
+        <div>${icon('gauge')}<span class="${v.km === '--' ? 'ask' : ''}">${v.km === '--' ? 'ASK' : v.km + ' km'}</span></div>
         <div>${icon('gear')}${v.trans}</div>
         <div>${icon('fuel')}${v.fuel}</div>
         <div>${icon('drive')}${v.drive}</div>
         <div>${icon('palette')}${v.colour}</div>
         <div>${icon('hash')}<span class="ask">${v.chassis}</span></div>
         <div>${icon('wrench')}${v.cat[0].toUpperCase() + v.cat.slice(1)}</div>
-        <div>${icon('pin')}${v.location}</div>
+        <div>${icon('calendar')}${v.year}</div>
       </div>
       <div class="lbtns">
-        <a class="btn btn-green" href="${waLink(`Hello, I'm interested in ${v.title}, Stock No. ${v.id}.`)}" target="_blank" rel="noopener">${icon('whatsapp')}Whatsapp Now</a>
-        <a class="btn btn-red" href="${vehicleUrl(v)}#quote">${icon('quote')}Get Free Quote</a>
-        <button class="btn btn-outline" data-notify="${v.id}">${icon('bell')}Notify Me</button>
-        <a class="btn btn-outline" href="${vehicleUrl(v)}">View Detail <span class="arrow-c">${icon('chevronRight')}</span></a>
+        <a class="btn btn-green" href="${waMsg(v)}" target="_blank" rel="noopener">${icon('whatsapp')}WhatsApp now</a>
+        <a class="btn btn-red" href="${vehicleUrl(v)}#quote">${icon('quote')}Get free quote</a>
+        <button class="btn btn-ghost" data-notify="${v.id}">${icon('bell')}Notify me</button>
+        <a class="btn btn-ghost" href="${vehicleUrl(v)}">View detail ${icon('arrowRight')}</a>
       </div>
     </div>
   </article>`;
 }
+
 document.addEventListener('click', e => {
   const n = e.target.closest('[data-notify]'); if (n) { toast('We’ll let you know if the price changes.'); }
   const z = e.target.closest('[data-zoom]'); if (z) { const v = vById(z.dataset.zoom); openLightbox([v.img], 0); }
@@ -312,9 +350,10 @@ function optionList(arr, first) { return (first ? `<option value="">${first}</op
 const MAKES = [...new Set(STOCK.map(v => v.make))].sort();
 const YEARS = Array.from({ length: 37 }, (_, i) => String(2026 - i));
 function captchaHtml() { return `<div class="captcha"><span class="box" role="checkbox" aria-label="I'm not a robot" tabindex="0"></span>I'm not a robot ${icon('shield')}</div>`; }
-function pageHead(title, crumbs) {
-  return `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a>${crumbs.map(c => `${icon('chevronRight')}${Array.isArray(c) ? `<a href="${c[1]}">${c[0]}</a>` : `<span>${c}</span>`}`).join('')}</div><h1>${title}</h1></div></section>`;
+function pageHead(title, crumbs, ov, sub) {
+  return `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a>${crumbs.map(c => `${icon('chevronRight')}${Array.isArray(c) ? `<a href="${c[1]}">${c[0]}</a>` : `<span>${c}</span>`}`).join('')}</div>${ov ? `<div class="ov light" style="margin-top:18px">${ov}</div>` : ''}<h1 ${ov ? 'style="margin-top:10px"' : ''}>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div></section>`;
 }
+
 const ABOUT_TABS = [['Company Profile','about.html'],['Bank Details','bank.html'],['Why Choose Us','why-choose-us.html'],['Photo Gallery','photo-gallery.html'],['Our Team','our-team.html'],['Testimonial','testimonials.html'],['Contact Us','contact.html']];
 function subnav(tabs, current) { return `<nav class="subnav"><div class="wrap">${tabs.map(([l, u]) => `<a href="${u}" class="${u === current ? 'on' : ''}">${l}</a>`).join('')}</div></nav>`; }
 

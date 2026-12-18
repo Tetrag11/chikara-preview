@@ -4,14 +4,15 @@ CHIKARA LLC – WEBSITE FRONT-END PROTOTYPE (static HTML)
 HOW TO OPEN
 Unzip the folder and open index.html in Chrome, Edge, Safari or Firefox.
 An internet connection is needed: the logo, banners, stock photos and the
-Exo 2 font load from the current chikarausedvehicles.jp image servers and
+fonts load from the current chikarausedvehicles.jp image servers and
 Google Fonts.
 
 WHAT'S INCLUDED (front end only, no backend)
-- index.html .............. Homepage (banner slider, search, brands, body types,
-                             welcome, featured inventory with all 7 categories at
-                             5 vehicles per row, why choose us, news / testimonials /
-                             Facebook / YouTube cards, auction halls, footer)
+- index.html .............. Homepage (hero with quick search, trust strip, brands,
+                             body types, featured inventory with all 7 categories at
+                             5 vehicles per row, how it works, quick inquiry, news /
+                             testimonials / Facebook / YouTube cards, auction access)
+- services.html ........... Services (export process, inspection, RoRo vs container)
 - stock.html .............. Stock list with filters, list and grid view, paging
 - vehicle.html?id=... ..... Vehicle details (inspection and auction sheet section removed)
 - compare.html ............ Compare up to 4 vehicles
@@ -42,6 +43,7 @@ NOTES FOR THE BUILD
 - Privacy policy and terms wording still to be supplied.
 
 FILES
-assets/css/style.css  – all styles (red #ED140B, navy #00007E, Exo 2)
+assets/css/style.css  – all styles (Figma design: indigo #1C2F6B / #0F1B3D, vermilion #D8361F,
+                        paper #F7F4EE, Archivo headings, IBM Plex Sans text)
 assets/js/data.js     – stock, news, testimonials and company details
 assets/js/site.js     – shared header, footer, cards and interactions

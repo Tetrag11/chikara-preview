@@ -15,7 +15,7 @@ def page(fname, title, page_key, body, script='', desc=''):
 <title>{html.escape(title)} | Chikara LLC</title>
 <meta name="description" content="{html.escape(desc or title + ' – Chikara LLC, Japanese used vehicle exporter.')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;900&display=swap" rel="stylesheet">
 <link rel="icon" href="{S}/images/favicon.ico">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -34,9 +34,37 @@ def page(fname, title, page_key, body, script='', desc=''):
     with open(os.path.join(ROOT, fname), 'w', encoding='utf-8') as f:
         f.write(out)
 
-def head(title, crumbs):
+SUBS = {}
+def head(title, crumbs, ov=None, sub=None):
     c = ''.join(f'<span data-icon="chevronRight"></span>' + (f'<a href="{u}">{l}</a>' if u else f'<span>{l}</span>') for l, u in crumbs)
-    return f'<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a>{c}</div><h1>{title}</h1></div></section>'
+    ov = ov or SUBS.get(title, (None, None))[0]
+    sub = sub or SUBS.get(title, (None, None))[1]
+    o = f'<div class="ov light" style="margin-top:18px">{ov}</div>' if ov else ''
+    s = f'<p class="sub">{sub}</p>' if sub else ''
+    return f'<section class="page-head"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a>{c}</div>{o}<h1{" style=\"margin-top:10px\"" if ov else ""}>{title}</h1>{s}</div></section>'
+
+
+SUBS.update({
+ 'Company Profile': ('About us', 'A trusted Japanese exporter of used cars, buses, trucks, machinery, motorcycles and parts, based in Saitama since 2020.'),
+ 'Why Choose Us': ('About us', 'Fair prices, checked vehicles and one team from your first message to delivery.'),
+ 'Photo Gallery': ('About us', 'Our yard, our office and vehicles on their way to customers.'),
+ 'Our Team': ('About us', 'The people who will answer your messages and look after your order.'),
+ 'Customer Voice': ('Customer reviews', 'Real buyers, real deliveries, from around the world.'),
+ 'Latest News': ('News & guides', 'Buying advice, market updates and company news.'),
+ 'Bank Information': ('Payment', 'We accept Telegraphic Transfer (T/T). Confirm details with our team before sending money.'),
+ 'How To Buy': ('Guides', 'Six steps from choosing a vehicle to collecting it at your port.'),
+ 'FAQ': ('Guides', 'Answers about buying, payment, documents and shipping.'),
+ 'Japan Auto Auction': ('Buy from auction', 'Any vehicle from Japan\u2019s auctions, bought for you. We check the sheets, bid to your limit and ship.'),
+ 'Auction Calendar': ('Buy from auction', 'Which auction halls run on which days.'),
+ 'Auction Terms': ('Buy from auction', 'Membership, deposits and how bidding works.'),
+ 'Contact Us': ('Contact', 'WhatsApp is usually fastest. We reply during Japan office hours.'),
+ 'Car Inquiry': ('Stock', 'Tell us what you need and we\u2019ll find it in stock or at auction.'),
+ 'Countries We Serve': ('Countries', 'Choose your country to see prices with shipping to your port.'),
+ 'Compare Vehicles': ('Stock', 'Side by side, up to four vehicles.'),
+ 'Privacy Policy and Terms': ('Legal', None),
+ 'Sitemap': ('Help', None),
+ 'My Account': ('Account', 'Saved vehicles, inquiries and email alerts.'),
+})
 
 ABOUT_TABS = [('Company Profile','about.html'),('Bank Details','bank.html'),('Why Choose Us','why-choose-us.html'),('Photo Gallery','photo-gallery.html'),('Our Team','our-team.html'),('Testimonial','testimonials.html'),('Contact Us','contact.html')]
 AUC_TABS = [('Free Services','auction.html'),('How to Buy From Auction','auction.html#how'),('Auction Calendar','auction-calendar.html'),('Auction Terms','auction-terms.html')]
@@ -45,9 +73,9 @@ def sub(tabs, cur):
     return '<nav class="subnav"><div class="wrap">' + ''.join(f'<a href="{u}" class="{"on" if u == cur else ""}">{l}</a>' for l, u in tabs) + '</div></nav>'
 
 def cta():
-    return '''<section class="sec-sm" style="background:var(--red)"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#fff">
-<div><h2 style="color:#fff;font-size:24px">Looking for a specific vehicle?</h2><p style="margin:4px 0 0;color:#ffe1df">Tell us what you need and our team will find it in stock or at auction.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-lg" style="background:#fff;color:var(--red)" href="inquiry.html">Send a Car Inquiry</a><a class="btn btn-lg btn-green" data-wa href="#"><span data-icon="whatsapp"></span>WhatsApp Us</a></div></div></section>'''
+    return '''<section class="sec-sm" style="background:var(--ink2)"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#fff">
+<div><h2 style="color:#fff;font-size:28px">Looking for a specific vehicle?</h2><p style="margin:6px 0 0;color:var(--on-dark-muted)">Tell us what you need and our team will find it in stock or at auction.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-lg btn-red" href="inquiry.html">Send a car inquiry</a><a class="btn btn-lg btn-green" data-wa href="#"><span data-icon="whatsapp"></span>WhatsApp us</a></div></div></section>'''
 
 WA_FIX = "$$('[data-wa]').forEach(a=>{a.href=waLink('Hello Chikara LLC');a.target='_blank';a.rel='noopener';});"
 
@@ -377,5 +405,33 @@ SITEMAP = [('Main',[('Home','index.html'),('Stock List','stock.html'),('Discount
  ('Auction',[('Free Services','auction.html'),('How to Buy From Auction','auction.html#how'),('Auction Calendar','auction-calendar.html'),('Auction Terms','auction-terms.html')]),
  ('Account',[('Login','login.html'),('Register','register.html'),('My Account','account.html'),('Privacy & Terms','privacy.html')])]
 page('sitemap.html', 'Sitemap', '', head('Sitemap', [('Sitemap', None)]) + '<section class="sec"><div class="wrap four">' + ''.join(f'<div class="card"><h3>{g}</h3><ul style="padding-left:18px;margin:0;line-height:2">' + ''.join(f'<li><a class="red" href="{u}">{l}</a></li>' for l,u in items) + '</ul></div>' for g, items in SITEMAP) + '</div></section>')
+
+
+# ---------------- Services (from the Figma design) ----------------
+SV_STEPS=[('Inquiry','Tell us what you need, or send a stock number.'),('Quote','Receive an FOB and CIF price for your port.'),('Inspection','We check the vehicle before it leaves Japan.'),('Payment','Pay by bank transfer (T/T) against the invoice.'),('Shipping','We book RoRo or container space.'),('Documents','Export papers go out by courier.'),('Delivery','Collect at your port or through your clearing agent.')]
+timeline=''.join(f'<div class="step-detail"><div class="n">{n+1:02d}</div><div><h3>{t}</h3><p>{d}</p></div></div>' for n,(t,d) in enumerate(SV_STEPS))
+def opt(icon_,t,d,pros,cons,when):
+    return (f'<div class="card opt"><h3><span data-icon="{icon_}" style="color:var(--link)"></span>{t}</h3><p style="color:var(--muted)">{d}</p>'
+      '<div class="ov" style="color:var(--wa);margin:14px 0 8px">Pros</div><div class="ok-list">'+''.join(f'<div><span data-icon="check"></span>{x}</div>' for x in pros)+'</div>'
+      '<div class="ov" style="margin:14px 0 8px">Cons</div><div class="ok-list bad-list">'+''.join(f'<div><span data-icon="x"></span>{x}</div>' for x in cons)+'</div>'
+      f'<div style="background:var(--paper);border-radius:var(--r-sm);padding:12px;margin-top:14px;font-size:14px"><b>Used when</b><br><span style="color:var(--muted)">{when}</span></div></div>')
+svc_cards=''.join(f'<div class="card"><span data-icon="{i}" style="color:var(--link);width:28px;height:28px"></span><h3 style="font-size:19px;margin:12px 0 6px">{t}</h3><p style="color:var(--muted);margin:0;font-size:15px">{d}</p></div>' for i,t,d in [('file','Export consulting','Help with documents and the import rules of your country.'),('search','Vehicle sourcing','We find a specific model outside our stock, at auction or from dealers.'),('wrench','Auto parts','Used and new parts, shipped with a vehicle or on their own.'),('users','After-sales support','Help after delivery from the team who sold you the vehicle.')])
+page('services.html', 'Services', 'services', head('From first inquiry to delivery at your port', [('Services', None)], 'Services', 'Inspection, shipping, paperwork and support, handled by one team in Japan.') + f"""
+<section class="sec"><div class="wrap two" style="align-items:start">
+ <div><div class="kicker">Export process</div><h2 class="h-big" style="font-size:34px;line-height:40px">How Chikara LLC works</h2><p style="color:var(--muted);margin-top:12px">One team handles every step, so you always know who to ask.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="btn btn-red" href="stock.html">Search stock</a><a class="btn btn-green" data-wa href="#"><span data-icon="whatsapp"></span>Ask on WhatsApp</a></div></div>
+ <div>{timeline}</div>
+</div></section>
+<section class="sec sec-white"><div class="wrap two" style="align-items:center">
+ <div><div class="kicker">Inspection</div><h2 class="h-big" style="font-size:34px;line-height:40px">Every vehicle checked before it ships</h2>
+  <p style="color:var(--muted);margin-top:12px">Our team checks each vehicle against the same list before it leaves Japan, and tells you about anything we find.</p>
+  <div class="ok-list" style="margin-top:16px"><div><span data-icon="check"></span>Engine, transmission and test drive</div><div><span data-icon="check"></span>Body, paint and repair history</div><div><span data-icon="check"></span>Interior, electrics and air conditioning</div><div><span data-icon="check"></span>Underbody, tyres and brakes</div><div><span data-icon="check"></span>Photos of any faults found</div></div>
+  <p style="color:var(--muted);margin-top:16px;font-size:14px">Third-party inspections (JAVIC, JAAI, EAA) can be arranged on request.</p></div>
+ <div><img src="https://www.chikarausedvehicles.jp/images/home/banner-7.jpg" alt="Vehicle inspection at Chikara LLC" style="border-radius:var(--r-md);width:100%;aspect-ratio:4/3;object-fit:cover"></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="kicker">Shipping</div><h2 class="h-big" style="font-size:34px;line-height:40px;margin-bottom:28px">RoRo or container?</h2>
+ <div class="two">{opt('ship','RoRo','The vehicle is driven onto a specialist ship and secured on deck.',['Usually the lowest cost','Frequent sailings'],['Vehicle must run','No loose items allowed'],'A single running vehicle is going to a RoRo port.')}{opt('box','Container','The vehicle is loaded and secured inside a shipping container.',['Extra protection','Can share with other vehicles or parts'],['Usually costs more','Fewer sailings to some ports'],'You need extra protection, or the vehicle does not run.')}</div>
+</div></section>
+<section class="sec sec-white"><div class="wrap"><div class="kicker">More ways we help</div><h2 class="h-big" style="font-size:34px;line-height:40px;margin-bottom:28px">Consulting and other services</h2><div class="four">{svc_cards}</div></div></section>""" + cta(), WA_FIX + "function initPage(){}")
 
 print('pages written')

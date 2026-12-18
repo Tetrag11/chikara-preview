@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Vehicle Details | Chikara LLC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;900&display=swap" rel="stylesheet">
 <link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="stock">
 <div id="site-header"></div>
-<main class="wrap" id="vd" style="padding-bottom:30px"></main>
-<section class="sec sec-grey"><div class="wrap"><div class="cat-head" style="margin-top:0"><h3>Similar Vehicles</h3><a href="stock.html" id="sim-all">View All</a></div><div class="grid5" id="similar"></div></div></section>
+<main class="wrap" id="vd" style="padding-bottom:64px"></main>
+<section class="sec sec-grey"><div class="wrap"><div class="sec-head"><div><div class="kicker">You may also like</div><h2>Similar vehicles</h2></div><a class="lnk" href="stock.html" id="sim-all">View all<span data-icon="arrowRight"></span></a></div><div class="grid5" id="similar"></div></div></section>
 <div id="site-footer"></div>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
@@ -22,78 +22,96 @@ function initPage(){
   const id=new URLSearchParams(location.search).get('id');
   const v=vById(id)||STOCK.find(x=>x.group==='buses');
   document.title=`${v.title} for Sale | Chikara LLC`;
-  const rib=v.status==='Reserved'?'reserved':v.status==='Sold'?'sold':'';
-  const specL=[['Stock No.',v.id],['Model',v.model],['Chassis No.',v.chassis],['Mfg. Year/M',v.year],['Engine',v.cc==='--'?'--':v.cc+' CC'],['Transmission',v.trans],['Steering',v.steering],['Wheel Drive',v.drive],['Seats',v.seats]];
-  const specR=[['Make',v.make],['Model Code','ASK'],['Type',{cars:'Car',buses:'Bus',trucks:'Truck',bikes:'Bike',machinery:'Machinery'}[v.cat]],['Reg. Year/M',v.year],['Mileage',v.km==='--'?'ASK':v.km+' KM'],['Color',v.colour],['Fuel',v.fuel],['Doors',v.cat==='bikes'||v.cat==='machinery'?'--':v.cat==='cars'?'5':'2'],['Size (LxWxH)','--']];
+  const type={cars:'Car',buses:'Bus',trucks:'Truck',bikes:'Motorcycle',machinery:'Machinery'}[v.cat];
+  const specL=[['Stock no.',v.id],['Make',v.make],['Model',v.model],['Year',v.year],['Mileage',v.km==='--'?'ASK':v.km+' km'],['Engine',v.cc==='--'?'--':v.cc+' cc'],['Transmission',v.trans],['Fuel',v.fuel]];
+  const specR=[['Type',type],['Drive type',v.drive],['Steering',v.steering],['Colour',v.colour],['Seats',v.seats],['Chassis no.','ASK'],['Model code','ASK'],['Location','Japan']];
   const tbl=rows=>`<table class="tbl">${rows.map(([a,b])=>`<tr><th>${a}</th><td class="${b==='ASK'?'ask':''}">${b}</td></tr>`).join('')}</table>`;
-  const ACC=[['ABS Anti-Lock Brakes',1],['AM/FM Radio',1],['Air Bags',1],['Air Conditioner',1],['Alloy Wheels',0],['Back Camera',v.cat==='cars'],['Leather Seats',0],['Navigation',v.cat==='cars'],['Power Steering',1],['Power Windows',1],['Rear Spoiler',0],['Sunroof',0],['Keyless Entry',v.cat==='cars'],['Fog Lights',0],['Central Locking',1],['Automatic Door',v.cat==='buses']];
+  const ACC=[['ABS anti-lock brakes',1],['AM/FM radio',1],['Air bags',1],['Air conditioner',1],['Alloy wheels',0],['Back camera',v.cat==='cars'],['Leather seats',0],['Navigation',v.cat==='cars'],['Power steering',1],['Power windows',1],['Rear spoiler',0],['Sunroof',0],['Keyless entry',v.cat==='cars'],['Fog lights',0],['Central locking',1],['Automatic door',v.cat==='buses']];
   const photos=[v.img];
   $('#vd').innerHTML=`
-  <div class="crumb-bar"><div class="path"><a href="stock.html">Stock List</a><span>|</span><a href="stock.html?make=${encodeURIComponent(v.make)}">${v.make}</a><span>|</span><a href="stock.html?make=${encodeURIComponent(v.make)}&model=${encodeURIComponent(v.model)}">${v.model}</a><span>|</span><span style="color:#444">${v.year}</span></div><div class="path"><a href="stock.html">Search Result</a><span>|</span><a href="vehicle.html?id=${+v.id-1}">Next »</a></div></div>
-  <div class="vd-title"><div><h1>${v.title}</h1><small>${v.make} ${v.model} ${v.year}</small></div><div class="fob">FOB : <b>${usd(v.price)}</b><select aria-label="Currency"><option>USD</option><option>JPY</option><option>GBP</option><option>EUR</option><option>AUD</option></select></div></div>
+  <div class="crumb-bar"><div class="path"><a href="stock.html">Stock</a><span>/</span><a href="stock.html?cat=${v.cat}">${type==='Bus'?'Buses':type+'s'}</a><span>/</span><span>${v.title}</span></div><div class="path"><a href="stock.html">Back to results</a><span>·</span><a href="vehicle.html?id=${+v.id-1}">Next vehicle →</a></div></div>
   <div class="vd">
-    <div class="gallery">
-      <div class="main"><span class="ribbon ${rib}">${v.status}</span>
-        <div class="ph-tools"><button data-lb aria-label="Full screen">${icon('expand')}</button><button data-lb aria-label="Zoom">${icon('zoom')}</button></div>
-        <img src="${v.img}" alt="${v.title}">
-        <button class="g-arrow p" aria-label="Previous photo">${icon('chevronLeft')}</button><button class="g-arrow n" aria-label="Next photo">${icon('chevronRight')}</button>
-      </div>
-      ${acts(v)}
-      <div class="thumbs"><button class="on"><img src="${v.img}" alt=""></button>${[1,2,3,4,5].map(i=>`<button class="img-fallback" style="display:flex;align-items:center;justify-content:center;color:#999" aria-label="More photos">${i===5?'<b style="font-size:13px;color:#555">+18</b>':icon('camera')}</button>`).join('')}</div>
-      <div class="g-links"><a href="#" data-lb>${icon('image')}Click to View All Photos</a><a href="#">${icon('download')}Download All Images</a></div>
-    </div>
     <div>
-      <div class="vd-tools">
-        <div class="l"><a href="#" onclick="print();return false">${icon('printer')}Print</a><a href="#">${icon('file')}PDF</a><span>${icon('pin')} ${v.location}</span></div>
-        <div class="r"><a class="btn btn-red" href="#quote">${icon('quote')}Get Free Quote</a><a class="btn btn-green" href="${waLink(`Hello, I'm interested in ${v.title}, Stock No. ${v.id}.`)}" target="_blank" rel="noopener">${icon('whatsapp')}Whatsapp Now</a></div>
+      <div class="gallery">
+        <div class="main">${statusTag(v)}
+          <div class="ph-tools"><button data-lb aria-label="Full screen">${icon('expand')}</button></div>
+          <img src="${v.img}" alt="${v.title}">
+          <button class="g-arrow p" aria-label="Previous photo">${icon('chevronLeft')}</button><button class="g-arrow n" aria-label="Next photo">${icon('chevronRight')}</button>
+          <span class="cnt">${icon('camera')}1 / 24</span>
+        </div>
+        ${acts(v)}
+        <div class="thumbs"><button class="on"><img src="${v.img}" alt=""></button>${[1,2,3,4,5].map(i=>`<button class="more" style="display:flex;align-items:center;justify-content:center" aria-label="More photos">${i===5?'<b style="font-size:13px">+18</b>':icon('camera')}</button>`).join('')}</div>
+        <div class="video-row"><span class="pl">${icon('play')}</span><div><b style="font-size:14px">Walkaround video</b><small>Filmed at our yard in Japan</small></div></div>
       </div>
-      <div class="spec-head">Specifications</div>
-      <div class="key4"><div>${icon('engine')}${v.cc==='--'?'--':v.cc+' CC'}</div><div>${icon('gauge')}${v.km==='--'?'ASK':v.km+' KM'}</div><div>${icon('gear')}${v.trans}</div><div>${icon('fuel')}${v.fuel}</div></div>
-      <div class="spec2">${tbl(specL)}${tbl(specR)}</div>
-      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn btn-outline" data-fav-btn="${v.id}" onclick="document.querySelector('.acts [data-act=fav]').click()">${icon('heart')}<span>Add to watchlist</span></button>
-        <button class="btn btn-outline" data-notify="${v.id}">${icon('bell')}Notify Me</button>
-      </div>
-    </div>
-  </div>
 
-  <section style="margin-top:30px">
-    <div class="spec-head" style="text-align:left;padding-left:16px">Accessories</div>
-    <div class="acc" style="margin-top:10px">${ACC.map(([a,y])=>`<span class="${y?'y':''}">${y?icon('check'):icon('x')}${a}</span>`).join('')}</div>
-  </section>
+      <section class="card" style="margin-top:32px">
+        <h3>Full specifications</h3>
+        <div class="spec2">${tbl(specL)}${tbl(specR)}</div>
+      </section>
 
-  <section class="two" style="margin-top:30px" id="quote">
-    <div class="card">
-      <h3>Ocean Freight Calculation</h3>
-      <div class="calc">
-        <div class="row"><div class="field"><label>Destination Country</label><select id="c-country">${optionList(COUNTRIES,'Select Country')}</select></div><div class="field"><label>Destination Port</label><select id="c-port"><option>Select Port</option></select></div></div>
-        <div class="row"><div class="field"><label>Shipping Method</label><select id="c-ship"><option value="1">RoRo</option><option value="1.35">Container</option></select></div><div class="field"><label>Inspection</label><select id="c-insp"><option value="0">Not required</option><option value="150">Pre-export inspection (+150 USD)</option></select></div></div>
-        <label class="check"><input type="checkbox" id="c-ins"> Add marine insurance</label>
-        <div class="total"><span>Estimated total price (CIF)</span><b id="c-total">${usd(v.price)}</b></div>
-        <small style="color:var(--muted)">Estimate only. Our sales team will confirm the final price in your proforma invoice.</small>
+      <section class="card" style="margin-top:24px">
+        <h3>Accessories</h3>
+        <div class="acc">${ACC.map(([a,y])=>`<span class="${y?'y':''}">${y?icon('check'):icon('x')}${a}</span>`).join('')}</div>
+      </section>
+
+      <section class="card" style="margin-top:24px">
+        <h3>Ocean freight calculation</h3>
+        <div class="calc">
+          <div class="row"><div class="field"><label>Destination country</label><select id="c-country">${optionList(COUNTRIES,'Select country')}</select></div><div class="field"><label>Destination port</label><select id="c-port"><option>Select port</option></select></div></div>
+          <div class="row"><div class="field"><label>Shipping method</label><select id="c-ship"><option value="1">RoRo</option><option value="1.35">Container</option></select></div><div class="field"><label>Inspection</label><select id="c-insp"><option value="0">Not required</option><option value="150">Pre-export inspection (+US$ 150)</option></select></div></div>
+          <label class="check"><input type="checkbox" id="c-ins"> Add marine insurance</label>
+          <div class="total"><span>Estimated total (CIF)</span><b id="c-total">${usd(v.price)}</b></div>
+          <small style="color:var(--muted)">Estimate only. Our sales team confirms the final price in your proforma invoice.</small>
+        </div>
+      </section>
+
+      <section class="card dark-form" style="margin-top:24px;padding:32px" id="quote">
+        <h3>Ask about this vehicle</h3>
+        <form class="form" data-demo>
+          <div class="row"><div class="field"><label>Name</label><input required placeholder="Your name"></div><div class="field"><label>Email</label><input type="email" required placeholder="you@example.com"></div></div>
+          <div class="row"><div class="field"><label>WhatsApp / phone</label><input required placeholder="+254 ..."></div><div class="field"><label>Country</label><select required>${optionList(COUNTRIES,'Select country')}</select></div></div>
+          <div class="field"><label>Message</label><textarea maxlength="250">Hi, I am interested in ${v.title}, stock no. ${v.id}. Please send me the CIF price to my port.</textarea></div>
+          ${captchaHtml()}
+          <div><button class="btn btn-red btn-lg" type="submit">Send inquiry</button></div>
+          <div class="form-ok">Thank you. Our sales team will reply with your quote shortly.</div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="buy">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="ov" style="color:var(--muted)">Stock no. ${v.id}</span><span class="status ${v.status==='Reserved'?'a':'g'}">${v.status}</span></div>
+      <h1>${v.title}</h1>
+      <div class="meta">${specLine(v)}${v.drive!=='--'?' · '+v.drive:''}${v.steering!=='--'?' · '+v.steering:''}</div>
+      <div class="pricebox">
+        <div class="ln"><span>FOB Japan</span><b>${usd(v.price)}</b></div>
+        <div class="field"><label for="b-port" style="font-size:13px">Destination port</label><select id="b-port"><option value="">Select your port</option><option>Mombasa, Kenya</option><option>Dar es Salaam, Tanzania</option><option>Kingston, Jamaica</option><option>Colombo, Sri Lanka</option><option>Auckland, New Zealand</option><option>Southampton, UK</option><option>Nassau, Bahamas</option><option>Jebel Ali, UAE</option></select></div>
+        <div class="ln"><span id="b-cif-l">CIF (estimate)</span><b class="sm" id="b-cif">Select a port</b></div>
       </div>
-    </div>
-    <div class="card">
-      <h3>Get Free Quote</h3>
-      <form class="form" data-demo>
-        <div class="row"><div class="field"><label>Name <b>*</b></label><div style="display:grid;grid-template-columns:90px 1fr;gap:8px"><select aria-label="Title"><option>Mr.</option><option>Ms.</option><option>Mrs.</option></select><input required aria-label="Name"></div></div><div class="field"><label>Email <b>*</b></label><input type="email" required></div></div>
-        <div class="row"><div class="field"><label>Country <b>*</b></label><select required>${optionList(COUNTRIES,'Select Country')}</select></div><div class="field"><label>Phone / WhatsApp <b>*</b></label><input required></div></div>
-        <div class="field"><label>Message</label><textarea maxlength="250">I'm interested in ${v.title} (Stock No. ${v.id}). Please send me the CIF price.</textarea></div>
-        ${captchaHtml()}
-        <button class="btn btn-red btn-lg" type="submit">${icon('send')}Send Inquiry</button>
-        <div class="form-ok">Thank you. Our sales team will reply with your quote shortly.</div>
-      </form>
-    </div>
-  </section>`;
+      <a class="btn btn-green btn-lg btn-block" href="${waMsg(v)}" target="_blank" rel="noopener">${icon('whatsapp')}Ask about ${v.id}</a>
+      <a class="btn btn-red btn-lg btn-block" href="#quote">Get free quote</a>
+      <div class="sec2">
+        <button data-fav-btn="${v.id}" onclick="document.querySelector('.acts [data-act=fav]').click()">${icon('heart')}<span>Add to watchlist</span></button>
+        <button data-notify="${v.id}">${icon('bell')}Notify me</button>
+        <button onclick="document.querySelector('.acts [data-act=share]').click()">${icon('share')}Share</button>
+      </div>
+      <div class="reassure">
+        <div>${icon('shield')}Checked before shipping</div>
+        <div>${icon('ship')}RoRo or container shipping</div>
+        <div>${icon('file')}Export documents handled</div>
+        <div>${icon('award')}JCT Gold Member · Yokohama Chamber of Commerce</div>
+      </div>
+    </aside>
+  </div>`;
   $$('[data-lb]').forEach(b=>b.onclick=e=>{e.preventDefault();openLightbox(photos,0);});
-  $$('.g-arrow').forEach(b=>b.onclick=()=>toast('More photos load from the stock system'));
-  $$('.thumbs .img-fallback').forEach(b=>b.onclick=()=>toast('More photos load from the stock system'));
+  $$('.g-arrow,.thumbs .more,.video-row').forEach(b=>b.onclick=()=>toast('More photos and video load from the stock system'));
   const PORTS={Kenya:['Mombasa'],Tanzania:['Dar es Salaam'],Jamaica:['Kingston'],'Sri Lanka':['Colombo','Hambantota'],'United Kingdom':['Southampton','Bristol'],'New Zealand':['Auckland','Wellington'],Australia:['Brisbane','Melbourne'],Uganda:['Mombasa (to Kampala)'],Bahamas:['Nassau'],'United Arab Emirates':['Jebel Ali']};
-  const calc=()=>{const c=$('#c-country').value; if(!c){$('#c-total').textContent=usd(v.price);return;}
-    const base=1400+((c.length*137)%900), ship=Math.round(base*+$('#c-ship').value), ins=$('#c-ins').checked?Math.round(v.price*.015):0;
-    $('#c-total').textContent=v.price?usd(v.price+ship+ins+ +$('#c-insp').value):'ASK';};
+  const est=(key,mult=1)=>{const base=1400+((key.length*137)%900);return Math.round(base*mult);};
+  const calc=()=>{const c=$('#c-country').value; if(!c||!v.price){$('#c-total').textContent=usd(v.price);return;}
+    const ins=$('#c-ins').checked?Math.round(v.price*.015):0;
+    $('#c-total').textContent=usd(v.price+est(c,+$('#c-ship').value)+ins+ +$('#c-insp').value);};
   $('#c-country').onchange=()=>{const p=PORTS[$('#c-country').value]||['Main port'];$('#c-port').innerHTML=optionList(p);calc();};
   ['#c-ship','#c-insp','#c-ins'].forEach(s=>$(s).onchange=calc);
+  $('#b-port').onchange=e=>{const p=e.target.value;if(!p){$('#b-cif').textContent='Select a port';return;}$('#b-cif-l').textContent='CIF '+p.split(',')[0]+' (estimate)';$('#b-cif').textContent=v.price?usd(v.price+est(p.split(', ')[1]||p)):'ASK';};
   const sim=STOCK.filter(x=>x.cat===v.cat&&x.id!==v.id).slice(0,5);
   $('#similar').innerHTML=sim.map(card).join('');
   $('#sim-all').href='stock.html?cat='+v.cat;

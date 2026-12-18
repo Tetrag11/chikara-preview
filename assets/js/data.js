@@ -132,7 +132,7 @@ for (const [group, rows] of Object.entries(RAW)) {
       chassis: 'ASK', steering: cat === 'bikes' || cat === 'machinery' ? '--' : 'RHD',
       seats: cat === 'buses' ? '29' : cat === 'cars' ? '5' : cat === 'bikes' ? '2' : '3',
       status: (i === 3 && group === 'buses') ? 'Reserved' : 'Available',
-      location: 'Japan » Yokohama', views: (i * 7 + 3) % 40
+      location: 'Japan', views: (i * 7 + 3) % 40, isNew: group === 'latest' && i < 3
     });
   });
 }

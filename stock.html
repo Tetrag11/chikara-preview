@@ -6,27 +6,28 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Japanese Used Cars | Chikara LLC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;900&display=swap" rel="stylesheet">
 <link rel="icon" href="https://www.chikarausedvehicles.jp/images/favicon.ico">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="stock">
 <div id="site-header"></div>
 <main class="wrap">
-  <div class="crumb-bar"><div class="path"><a href="index.html">Home</a><span>|</span><span style="color:#444">Stock List</span><span>|</span><span style="color:#444" id="crumb-cat">All Stock</span></div><span>Total Records : <b id="total" style="color:var(--red)">0</b></span></div>
+  <div class="crumb-bar"><div class="path"><a href="index.html">Home</a><span>/</span><span>Stock</span><span>/</span><span id="crumb-cat">All stock</span></div></div>
+  <div style="margin:0 0 24px"><h1 class="h-big" style="font-size:44px;line-height:50px">Stock</h1><p style="color:var(--muted);margin:4px 0 0"><b id="total" style="color:var(--text)">0</b> vehicles from Japan, updated daily.</p></div>
 
   <div class="stock-layout">
     <aside class="filters" id="filters" aria-label="Filters">
-      <div class="fh">Search Vehicles <span style="display:flex;gap:12px;align-items:center"><a href="stock.html">Reset</a><button type="button" id="close-filters" aria-label="Close filters" style="background:none;border:0;color:#fff;cursor:pointer;display:none">✕</button></span></div>
+      <div class="fh">Filters <span style="display:flex;gap:12px;align-items:center"><a href="stock.html">Reset</a><button type="button" id="close-filters" aria-label="Close filters" style="background:none;border:0;color:#fff;cursor:pointer;display:none">✕</button></span></div>
       <form class="fb2" id="ff">
         <input name="kw" placeholder="Keyword or Stock No." aria-label="Keyword">
-        <select name="cat" aria-label="Category"><option value="">Select Type</option><option value="cars">Cars &amp; Vans</option><option value="buses">Bus</option><option value="trucks">Trucks</option><option value="bikes">Bikes</option><option value="machinery">Machinery</option><option value="discounted">Discounted</option></select>
+        <select name="cat" aria-label="Category"><option value="">Any type</option><option value="cars">Cars &amp; Vans</option><option value="buses">Bus</option><option value="trucks">Trucks</option><option value="bikes">Bikes</option><option value="machinery">Machinery</option><option value="discounted">Discounted</option></select>
         <select name="make" aria-label="Make" id="f-make"></select>
-        <select name="model" aria-label="Model" id="f-model"><option value="">Select Model</option></select>
+        <select name="model" aria-label="Model" id="f-model"><option value="">Any model</option></select>
         <div class="pair"><select name="yf" id="f-yf" aria-label="Year from"></select><select name="yt" id="f-yt" aria-label="Year to"></select></div>
-        <div class="pair"><select name="mf" aria-label="Mileage from"><option value="">Mileage From</option><option>10,000</option><option>50,000</option><option>100,000</option><option>200,000</option></select><select name="mt" aria-label="Mileage to"><option value="">Mileage To</option><option>50,000</option><option>100,000</option><option>200,000</option><option>300,000</option></select></div>
-        <div class="pair"><select name="pf" aria-label="Price from"><option value="">Price From</option><option value="2000">2,000 USD</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option></select><select name="pt" aria-label="Price to"><option value="">Price To</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option><option value="20000">20,000 USD</option><option value="50000">50,000 USD</option></select></div>
-        <div class="pair"><select name="ef" aria-label="Engine from"><option value="">Engine From</option><option value="250">250 CC</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option></select><select name="et" aria-label="Engine to"><option value="">Engine To</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option><option value="5000">5,000 CC</option></select></div>
+        <div class="pair"><select name="mf" aria-label="Mileage from"><option value="">Km from</option><option>10,000</option><option>50,000</option><option>100,000</option><option>200,000</option></select><select name="mt" aria-label="Mileage to"><option value="">Km to</option><option>50,000</option><option>100,000</option><option>200,000</option><option>300,000</option></select></div>
+        <div class="pair"><select name="pf" aria-label="Price from"><option value="">Min price</option><option value="2000">2,000 USD</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option></select><select name="pt" aria-label="Price to"><option value="">Max price</option><option value="5000">5,000 USD</option><option value="10000">10,000 USD</option><option value="15000">15,000 USD</option><option value="20000">20,000 USD</option><option value="50000">50,000 USD</option></select></div>
+        <div class="pair"><select name="ef" aria-label="Engine from"><option value="">CC from</option><option value="250">250 CC</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option></select><select name="et" aria-label="Engine to"><option value="">CC to</option><option value="1000">1,000 CC</option><option value="2000">2,000 CC</option><option value="3000">3,000 CC</option><option value="5000">5,000 CC</option></select></div>
         <div class="grp"><b>Fuel</b><div class="chips"><label><input type="checkbox" name="fuel" value="Gasoline">Gasoline</label><label><input type="checkbox" name="fuel" value="Diesel">Diesel</label><label><input type="checkbox" name="fuel" value="Hybrid">Hybrid</label></div></div>
         <div class="grp"><b>Steering</b><div class="chips"><label><input type="checkbox" name="steer" value="RHD">RHD</label><label><input type="checkbox" name="steer" value="LHD">LHD</label></div></div>
         <div class="grp"><b>Status</b><div class="chips"><label><input type="checkbox" name="status" value="Available">Available</label><label><input type="checkbox" name="status" value="Reserved">Reserved</label><label><input type="checkbox" name="status" value="Sold">Sold Out</label></div></div>
@@ -37,9 +38,10 @@
     <section>
       <div class="cat-chips" id="chips"></div>
       <div class="toolbar">
-        <div><button class="btn btn-ghost" id="open-filters" style="display:none;padding:7px 12px;margin-right:8px">Filters</button>Showing <b id="count">0</b> vehicles</div>
+        <div><button class="btn btn-ghost" id="open-filters" style="display:none;padding:7px 12px;margin-right:8px">Filters</button><span style="color:var(--muted)">Showing</span> <b id="count">0</b> <span style="color:var(--muted)">vehicles</span></div>
         <div class="ctl">
           <select id="sort" aria-label="Sort"><option value="new">Sort: Newest</option><option value="pa">Price: Low to High</option><option value="pd">Price: High to Low</option><option value="ya">Year: Old to New</option><option value="yd">Year: New to Old</option></select>
+          <div class="seg" role="group" aria-label="Price basis"><button class="on" type="button" data-pb="fob">FOB</button><button type="button" data-pb="cif">CIF</button></div>
           <select aria-label="Currency"><option>USD</option><option>JPY</option><option>GBP</option><option>EUR</option><option>AUD</option><option>NZD</option><option>CAD</option></select>
           <div class="view-t"><button id="v-list" class="on" aria-label="List view"></button><button id="v-grid" aria-label="Grid view"></button></div>
         </div>
@@ -55,15 +57,16 @@
 <script>
 function initPage(){
   const P=new URLSearchParams(location.search), f=$('#ff');
-  $('#f-make').innerHTML=optionList(MAKES,'Select Make');
-  $('#f-yf').innerHTML=optionList(YEARS,'Year From'); $('#f-yt').innerHTML=optionList(YEARS,'Year To');
-  const fillModels=()=>{const m=[...new Set(STOCK.filter(v=>v.make===f.make.value).map(v=>v.model))].sort();$('#f-model').innerHTML=optionList(m,'Select Model');};
+  $('#f-make').innerHTML=optionList(MAKES,'Any make');
+  $('#f-yf').innerHTML=optionList(YEARS,'Year from'); $('#f-yt').innerHTML=optionList(YEARS,'Year to');
+  const fillModels=()=>{const m=[...new Set(STOCK.filter(v=>v.make===f.make.value).map(v=>v.model))].sort();$('#f-model').innerHTML=optionList(m,'Any model');};
   f.make.onchange=fillModels;
   for(const [k,v] of P){ if(f[k]&&f[k].tagName){ if(k==='make'){f.make.value=v;fillModels();} else f[k].value=v; } }
   $('#v-list').innerHTML=icon('list'); $('#v-grid').innerHTML=icon('grid');
   $('#open-filters').innerHTML=icon('sliders')+' Filters';
   if(matchMedia('(max-width:900px)').matches){ $('#open-filters').style.display='inline-flex'; $('#close-filters').style.display='block'; }
   $('#close-filters').onclick=()=>$('#filters').classList.remove('open');
+  $$('[data-pb]').forEach(b=>b.onclick=()=>{$$('[data-pb]').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.pb==='cif'){if(!getCountry())toast('Choose your country in the top bar to see CIF prices to your port.');else toast('CIF prices to '+getCountry()+' are quoted by our team.');}});
   $('#open-filters').onclick=()=>$('#filters').classList.add('open');
   const CH=[['','All Stock'],['cars','Cars & Vans'],['buses','Buses'],['trucks','Trucks'],['bikes','Bikes'],['machinery','Machinery'],['discounted','Discount Cars']];
   const drawChips=()=>$('#chips').innerHTML=CH.map(([k,l])=>`<button class="${(f.cat.value||'')===k?'on':''}" data-c="${k}">${l}</button>`).join('');
